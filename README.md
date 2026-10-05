@@ -1,12 +1,13 @@
-# BAKAI Automation Studio
-Fundação e descoberta inicial — 05/10/2026. Cloud-first, worker-optional, device-independent.
-Work 2.0: software local executável com worker, fila SQLite, File Inspector CSV, dashboard, host agent, watchdog e backup/restauração. Nenhum serviço cloud ou integração WorkingSP foi criado.
-Leia docs/NEXT_ACTIONS.md, docs/SYSTEM_AUDIT.md e working-sp/AS_IS.md.
-Originais preservados. Informações comerciais ainda são hipóteses. Não há clientes pagantes confirmados.
+# BAKAI Automation Studio — Work 2.1
+Software local operacional em C:/BAKAI/bakai. Dashboard http://127.0.0.1:8765/.
+Worker, fila SQLite, Data Check CSV, Value Meter, monitor de saúde, watchdog e backup/restauração funcionam localmente. Python 3.13.16 independente em C:/BAKAI/runtime; não exige Codex aberto, Node, Git ou PATH de desenvolvimento para execução.
 
 ## Usar agora
-Abra http://127.0.0.1:8765 neste MiniPC. Em Files, clique Usar CSV de demonstração e Inspecionar CSV; o relatório aparece após processamento. Jobs guarda o histórico real. Overview mostra worker, RAM, disco e backup.
-Use somente dados fictícios. CSV suporta UTF-8/BOM e fallback CP1252, delimitadores vírgula/ponto e vírgula/tab/pipe. Configure nomes reais das colunas; esquema padrão é o da demonstração. Datas AAAA-MM-DD, números sem separador de milhares ambíguo.
-BAKAI-Worker-01 no Agendador inicia após login de gui_b, sem admin. Não inicia antes de login. Para iniciar manualmente: scripts/Start-BAKAI.ps1. O supervisor impede instâncias duplicadas.
-Scripts: Backup-BAKAI.ps1, Computer-Assist.ps1, Search-Files.ps1. Consulte docs/HOST_SETUP.md para operação, parada e limitações.
-Testes: Python configurado em config/local.json, `-m unittest discover -s tests -v` no diretório do projeto. Não há dependências pip.
+Abra o dashboard: Files → Usar CSV de demonstração → Inspecionar CSV. Os resultados exigem revisão humana. Demonstração e resultados reais ficam separados; economia estimada não é receita.
+Iniciar/parar/status: scripts/start_bakai.cmd, scripts/stop_bakai.cmd, scripts/status_bakai.cmd. Tarefa BAKAI-Worker-01 inicia após login, sem admin; não inicia antes do login.
+CSV até 2 MB e 50 mil linhas, UTF-8/BOM ou CP1252; vírgula, ponto e vírgula, tab ou pipe. XLSX permanece extensão futura.
+
+## Estado e próximos passos
+22 testes automatizados aprovados; interrupções reais de worker e servidor recuperadas. Reboot: PENDING USER. Receita R$0, clientes pagantes 0, pilotos ativos 0, candidato 1.
+Leia docs/WORK_2_1_REPORT.md, docs/NEXT_ACTIONS.md, docs/HOST_SETUP.md e working-sp/PILOT_INTERVIEW.md. Próximo passo comercial: rotina real e amostra anonimizada autorizada, comparação humana e intenção de pagamento. Cloud preparado parcialmente, sem publicação.
+Testes: runtime configurado em config/local.json, -m unittest discover -s tests -v. Biblioteca padrão, sem pip.

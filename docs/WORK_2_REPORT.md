@@ -1,3 +1,5 @@
+> Registro histórico Work 2.0. Estado atual em WORK_2_1_REPORT.md e HOST_SETUP.md.
+
 # BAKAI Work 2.0 — resultado
 Software executável em C:/BAKAI/bakai, mantendo repo fora do OneDrive. Dashboard http://127.0.0.1:8765. Pipeline CSV fictício → job → worker → relatório → histórico testado por API e navegador.
 Implementados: Host Agent JSON, SQLiteQueue, worker, CSV File Inspector, dashboard com seis telas, backup/restauração, watchdog, Task Scheduler login e Computer Assist read-only. Modelos grandes e stacks pesadas não instalados.

@@ -47,6 +47,6 @@ def publish(state,last,current=None):
     from . import __version__
     snapshot=metrics(0.02)
     SQLiteWorkerRegistry().publish({'worker_id':__import__('bakai.core',fromlist=['WORKER_ID']).WORKER_ID,'version':__version__,
-        'hostname':socket.gethostname(),'status':state,'pid':os.getpid(),'cpu':snapshot['cpu_percent'],'ram':snapshot['ram_percent'],
+        'hostname':socket.gethostname(),'status':state,'pid':os.getpid(),'cpu':snapshot['cpu_percent'],'cpu_scope':'host_total','ram':snapshot['ram_percent'],
         'disk':snapshot['disks'],'current_job':current,'last_job':last,'last_seen':__import__('bakai.core',fromlist=['now']).now()})
 if __name__=='__main__':main()

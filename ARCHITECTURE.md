@@ -1,6 +1,6 @@
 # Arquitetura proposta
-## Implementação local Work 2.0
-Backend/host agent e worker em Python 3.12, somente biblioteca padrão; frontend HTML/CSS/JavaScript sem build; SQLite/WAL para protótipo. Dashboard HTTP somente 127.0.0.1:8765, proteção de origem/Host e token CSRF de processo. Não tem login multiusuário e não é servidor de produção.
+## Implementação local Work 2.1
+Backend/host agent e worker em Python 3.13.16 independente, somente biblioteca padrão; frontend HTML/CSS/JavaScript sem build; SQLite/WAL para protótipo. Dashboard HTTP somente 127.0.0.1:8765, proteção de origem/Host e token CSRF de processo. Não tem login multiusuário e não é servidor de produção.
 Supervisor separado mantém worker e servidor; Task Scheduler inicia supervisor no login. Backups diários aproximados enquanto ligado, com restauração automática; cópia offsite selecionada de código/docs, excluindo banco e conteúdo de arquivos.
 Protocolos Queue, Database, FileStorage, Auth e AIProvider isolam pontos de troca. LocalStorage usa chaves geradas internamente. FileInspector tem registry de adaptadores; CSV é o único implementado. MockProvider não chama serviços externos.
 Status definidos incluem WAITING_APPROVAL e CANCELLED, mas transições/aprovação/cancelamento por UI não estão implementados. SUCCEEDED significa inspeção concluída; relatório exige revisão humana, não aprova ação financeira. Jobs RUNNING interrompidos são marcados FAILED ao reiniciar, sem retry silencioso.
@@ -17,3 +17,5 @@ Worker consulta jobs autorizados, reporta heartbeat, sem portas públicas. Estad
 AI ROUTER: regra determinística por padrão; adaptadores locais/remotos apenas conforme política. Registrar provider/model/task/latency/estimated_cost/success/human_correction. Não enviar dados privados a IA externa sem política aprovada.
 Dashboard inicial: Overview, Clients, Automations, Runs, Approvals, Workers, Metrics, Settings, construídos apenas quando necessários. Portal cliente e editor visual adiados.
 Métricas: runs, sucesso, falhas, intervenções, minutos/valor economizados, custo IA/cloud/worker, margem bruta e tempo de implantação; distinguir estimativa de medição. Negócio: clientes pagantes, receita recebida e recorrência.
+
+Work 2.1: Parser/Schema/Rules/Findings/Report compõem Data Check. Protocolos JobRepository, FileStorage, MetricsRepository e WorkerRegistry isolam armazenamento; somente implementações locais existem. Value Meter persiste métricas por execução, separa demo/real e evidência ESTIMATED/MEASURED.
