@@ -7,3 +7,6 @@ Fonte offsite local criada: BAKAI_backup_2026-10-05_013255_253722_source_only.zi
 Limites: cloud upload não verificado; restauração de inputs/results não incluída; não houve restauração em outro computador ou desastre completo. Supervisor faz testes de restore em cada backup automático.
 
 Backup automático testado pelo supervisor: BAKAI_backup_2026-10-05_014040_568703.zip, SHA256 26a200f2cfca36e969dd0a8ae565d506fc15599099b4109c75a01f3ac5121402; restore com 47 arquivos, três jobs, SQLite ok e smoke test aprovado. Cópia offsite source_only com SHA256 d38a92550ed9b41c9a276d262f3092961f9d024be51591d9285ddeca3d9948b0; chegada cloud não verificada.
+
+## Work 2.1 — verificação final
+Backup D:\Servidor\Backups\BAKAI\BAKAI_backup_2026-10-05_030543_764850.zip; SHA256 dbdf3b78787b7055fe4f0ccea6a621926db1082dd95ba494b7fc65f585a3a5b4. Restauração temporária: 80 arquivos, cinco jobs, SQLite ok, execução do código restaurado aprovada. Imports com PATH restrito ao Windows aprovados. Cópia source_only criada; UNVERIFIED OFFSITE SYNC. Evidência detalhada local em data/work2-1-final-backup.json.
