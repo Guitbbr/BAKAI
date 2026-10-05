@@ -4,3 +4,5 @@ Tarefa BAKAI-Reboot-Verify no login, mesmo usuário/nível normal, executa verif
 GitHub: gh auth login iniciado, aguardando autorização humana no navegador, sem credenciais no chat. Reboot pode interromper fluxo incompleto; se não confirmado antes, login permanece PENDING USER e será retomado depois. Nenhum código enviado; BAKAI PRIVATE continua exigindo aprovação depois do login confirmado.
 WorkingSP: PENDING REAL DATA. Roteiro mínimo em working-sp/PILOT_NEXT_STEP.md. Nenhuma rotina, tempo, regra ou amostra inventados. Nenhuma feature de produto adicionada.
 Recovery bundle privado somente D:/Servidor/Backups/BAKAI, inclui fonte/Git/dados/config/runtime; não OneDrive/GitHub. Evidência em data/controlled-reboot-backup.json. Relatório pós-reboot em data/REBOOT_RESULT.md; consultar após login. Intervenções futuras agrupadas, no máximo cinco por feedback.
+
+Usuário escolheu adiar GitHub e seguir reboot; fluxo CLI interrompido sem envio. Teste pré-reboot detectou comparação UTC/local incorreta, corrigida e revalidada para não aceitar PASS antes de reiniciar.

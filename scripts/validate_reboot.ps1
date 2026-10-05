@@ -5,7 +5,8 @@ $started=(Get-Date).ToUniversalTime()
 $baseline=Get-Content -LiteralPath (Join-Path $bakaiRoot 'data\reboot-baseline.json') -Raw | ConvertFrom-Json
 $config=Get-Content -LiteralPath (Join-Path $bakaiRoot 'config\local.json') -Raw | ConvertFrom-Json
 $boot=(Get-CimInstance Win32_OperatingSystem).LastBootUpTime.ToUniversalTime()
-$rebooted=$boot -gt [datetime]$baseline.last_boot
+$previousBoot=([datetime]$baseline.last_boot).ToUniversalTime()
+$rebooted=$boot -gt $previousBoot
 $checks=@{reboot_detected=$rebooted;worker=$false;watchdog=$false;api=$false;dashboard=$false;sqlite=$false;history=$false;runtime=$false;private_files=$false;automatic_start=$false;backup_config=$false}
 $errors=@()
 if($rebooted){
