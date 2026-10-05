@@ -10,3 +10,5 @@ Backup automático testado pelo supervisor: BAKAI_backup_2026-10-05_014040_56870
 
 ## Work 2.1 — verificação final
 Backup D:\Servidor\Backups\BAKAI\BAKAI_backup_2026-10-05_030543_764850.zip; SHA256 dbdf3b78787b7055fe4f0ccea6a621926db1082dd95ba494b7fc65f585a3a5b4. Restauração temporária: 80 arquivos, cinco jobs, SQLite ok, execução do código restaurado aprovada. Imports com PATH restrito ao Windows aprovados. Cópia source_only criada; UNVERIFIED OFFSITE SYNC. Evidência detalhada local em data/work2-1-final-backup.json.
+
+Work3: backup043404_206734 restaurado com100 arquivos/cinco jobs, SHA2561179d35c8ff98a29c1997ef46c44068e0022ce42ca977057650a717b6fb1063e; smoke/SQLite ok. Snapshot final e cópia source_only em data/work3-final-backup.json.
