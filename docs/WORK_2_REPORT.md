@@ -10,3 +10,5 @@ Cloud: protocolos e templates prontos; API cloud/adaptadores reais, conta GitHub
 WorkingSP: dados reais/processo não disponíveis, sem fluxo inventado. Automação é componente reutilizável, não produto final validado nem cliente pagante.
 Próxima ação de maior valor: Guilherme testa Files com demo e observa relatório; depois responsável WorkingSP fornece exportação anonimizada e valida regras/tempo. Para cloud/remote, intervenção específica de login/escopo quando solicitado, sem bloquear desenvolvimento local.
 Histórico Git contém checkpoint e commits separados de host/fila, worker/inspector, dashboard, backup/watchdog, correções e documentação. `git log --oneline` fornece hashes reais.
+
+Verificação final: 11 testes aprovados; quatro jobs fictícios SUCCEEDED no histórico do dashboard; POST sem Origin/token rejeitado com HTTP 403. Backup automático do Agendador 014040_568703: 47 arquivos verificados, SQLite íntegro, três jobs restaurados e smoke test do source restaurado aprovado. Worker/watchdog ONLINE, interface 127.0.0.1 confirmada. Evidência visual em data/dashboard-work2.png (fora do Git).

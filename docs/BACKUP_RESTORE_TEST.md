@@ -5,3 +5,5 @@ Backup posterior 013255_253722: SHA256 ccf1cc5f8188f4fdfb209f9a6fe8051de15f20bf7
 Teste automatizado cobre rejeição de path traversal em ZIP, concorrência de claims, ausência de .env/inputs em backup e ausência de banco em offsite. Originais não modificados.
 Fonte offsite local criada: BAKAI_backup_2026-10-05_013255_253722_source_only.zip, SHA256 1f060774ec76059c8cfd2135a096cd3334d1d9cd915b6bda5457fcaab57b8ffd. Arquivos posteriores incluem manifest de fonte e verificação CRC.
 Limites: cloud upload não verificado; restauração de inputs/results não incluída; não houve restauração em outro computador ou desastre completo. Supervisor faz testes de restore em cada backup automático.
+
+Backup automático testado pelo supervisor: BAKAI_backup_2026-10-05_014040_568703.zip, SHA256 26a200f2cfca36e969dd0a8ae565d506fc15599099b4109c75a01f3ac5121402; restore com 47 arquivos, três jobs, SQLite ok e smoke test aprovado. Cópia offsite source_only com SHA256 d38a92550ed9b41c9a276d262f3092961f9d024be51591d9285ddeca3d9948b0; chegada cloud não verificada.
