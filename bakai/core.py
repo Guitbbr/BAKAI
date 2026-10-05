@@ -7,9 +7,13 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = Path(os.environ.get('BAKAI_DATA', ROOT / 'data')).resolve()
 WORKER_ID = 'BAKAI-WORKER-01'
 def now(): return datetime.now(timezone.utc).isoformat()
+class ManagedConnection(sqlite3.Connection):
+    def __exit__(self,*args):
+        try:return super().__exit__(*args)
+        finally:self.close()
 def connect():
     DATA.mkdir(parents=True, exist_ok=True)
-    db = sqlite3.connect(DATA / 'bakai.sqlite', timeout=15)
+    db = sqlite3.connect(DATA / 'bakai.sqlite', timeout=15,factory=ManagedConnection)
     db.row_factory = sqlite3.Row
     db.execute('PRAGMA journal_mode=WAL')
     db.executescript('''CREATE TABLE IF NOT EXISTS jobs (

@@ -1,4 +1,4 @@
-import hashlib, json, shutil, sqlite3, subprocess, tempfile, zipfile
+import hashlib, json, shutil, sqlite3, subprocess, tempfile, zipfile, sys
 from datetime import datetime,timezone
 from pathlib import Path
 from .core import ROOT, DATA, connect, heartbeat
@@ -54,9 +54,7 @@ def verify_restore(archive):
         db=sqlite3.connect(folder/'bakai.sqlite')
         integrity=db.execute('PRAGMA integrity_check').fetchone()[0];count=db.execute('SELECT count(*) FROM jobs').fetchone()[0];db.close()
         if integrity!='ok':raise ValueError('Invalid database')
-        from .inspector import FileInspector
-        smoke=FileInspector().inspect(b'id;value\n1;2\n',schema={'value':'integer'})
-        if smoke['rows']!=1:raise ValueError('Inspector restore check failed')
+        subprocess.run([sys.executable,'-c',"from bakai.inspector import FileInspector; r=FileInspector().inspect(b'id;value\\n1;2\\n',schema={'value':'integer'}); assert r['rows']==1"],cwd=folder/'source',check=True,capture_output=True)
         return {'integrity':integrity,'files_verified':len(manifest),'jobs_restored':count,'smoke_test':'passed','temporary_restore':True}
 def offsite_source_copy(archive,folder):
     # Separate sanitized artifact: no SQLite, uploads or result payloads in synced storage.
