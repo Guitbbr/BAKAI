@@ -13,8 +13,10 @@ BAKAI Care: verificar execução, tratar falhas e ajustar regras dentro de escop
 | STANDARD | R$300–600 | R$800–1.800 | R$200–400 | validações recorrentes, exceções e ganho líquido relevante |
 | HIGH VALUE | R$600–1.200 | R$1.800–4.000 | R$400–800 | impacto maior comprovado, maior risco/revisão/suporte |
 
-Todas as faixas são HIPÓTESES internas de disposição a pagar, sem pesquisa de mercado, proposta aceita ou promessa de ROI. Não são recomendação financeira. Ajustar após esforço de implantação, tempo economizado líquido, custos de manutenção e feedback. Não contratar faixa que custa mais que o valor percebido pelo cliente.
+Todas as faixas são HIPÓTESES internas de disposição a pagar, sem pesquisa de mercado, proposta aceita ou promessa de ROI. Ajustar após esforço de implantação, tempo economizado líquido, custos de manutenção e feedback. Não contratar faixa que custa mais que o valor percebido pelo cliente.
 Não inclui: pagamentos, cobrança automática, mensagens a clientes, integrações bancárias, XLSX/PDF/DOCX, acesso remoto irrestrito, correção de dados em produção ou suporte 24/7. Não prometer detecção de todo erro de negócio sem regras verificáveis.
 Sucesso: responsável aceita relatório, falsos positivos contabilizados, ao menos três ciclos comparáveis, economia líquida de tempo positiva e disposição de pagar. Ganho de tempo não equivale automaticamente a corte de custo ou receita recuperada.
 Meta empresarial: FIRST REVENUE = R$1.000 recebidos acumulados. Situação confirmada: receita R$0, clientes pagantes 0, pilotos ativos 0, WorkingSP candidato 1.
 Menor venda possível hoje: diagnóstico de uma rotina e revisão assistida de uma exportação CSV, com entrega humana. Não depende de um SaaS publicado.
+
+Work 3: Pilot pequeno pode ser pago ou gratuito estratégico, com escopo e aceite acordados. XLSX continua adiado; pricing interno em Metrics e ROI_CALCULATOR.md.
