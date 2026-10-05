@@ -1,6 +1,8 @@
 import json, logging, logging.handlers, time
 from .core import DATA, SQLiteQueue, LocalStorage, heartbeat, jobs
 from .inspector import FileInspector
+from .value import calculate, SQLiteMetricsRepository
+from .repositories import SQLiteWorkerRegistry
 def logger(name):
     DATA.mkdir(exist_ok=True,parents=True);folder=DATA/'logs';folder.mkdir(exist_ok=True)
     log=logging.getLogger(name);log.setLevel(logging.INFO)
@@ -14,6 +16,10 @@ def execute(job,queue):
         if job['type']!='file.inspect':raise ValueError('Unsupported job type')
         config=json.loads(job['input'])
         report=FileInspector().inspect(LocalStorage().get(config['file']),schema=config.get('schema'),id_column=config.get('id_column'))
+        elapsed=time.monotonic()-begin
+        if config.get('value_baseline') is not None:
+            value=calculate(config['value_baseline'],elapsed);report['value_meter']=value
+            SQLiteMetricsRepository().put(job['id'],value)
         folder=DATA/'results';folder.mkdir(exist_ok=True);key=job['id']+'.json'
         (folder/key).write_text(json.dumps(report,ensure_ascii=False),encoding='utf-8')
         queue.finish(job['id'],{'report':key,'duration_seconds':round(time.monotonic()-begin,4)})
@@ -24,11 +30,23 @@ def execute(job,queue):
         logger('worker').error('job %s failed %s',job['id'],type(e).__name__)
 def main():
     queue=SQLiteQueue();queue.recover();history=jobs();last=history[0]['id'] if history else None
+    needs_recovery=False
     while True:
-        heartbeat('worker',{'status':'idle','pid':__import__('os').getpid(),'last_job':last})
-        job=queue.claim()
-        if job:
-            heartbeat('worker',{'status':'running','pid':__import__('os').getpid(),'last_job':job['id']})
-            execute(job,queue);last=job['id']
-        else:time.sleep(2)
+        try:
+            if needs_recovery:queue.recover();needs_recovery=False
+            publish('ONLINE',last)
+            job=queue.claim()
+            if job:
+                publish('BUSY',last,job['id']);execute(job,queue);last=job['id']
+            else:time.sleep(2)
+        except __import__('sqlite3').OperationalError:
+            needs_recovery=True;logger('worker').warning('SQLite temporarily unavailable; retrying in 5s');time.sleep(5)
+def publish(state,last,current=None):
+    import socket,os
+    from .host import metrics
+    from . import __version__
+    snapshot=metrics(0.02)
+    SQLiteWorkerRegistry().publish({'worker_id':__import__('bakai.core',fromlist=['WORKER_ID']).WORKER_ID,'version':__version__,
+        'hostname':socket.gethostname(),'status':state,'pid':os.getpid(),'cpu':snapshot['cpu_percent'],'ram':snapshot['ram_percent'],
+        'disk':snapshot['disks'],'current_job':current,'last_job':last,'last_seen':__import__('bakai.core',fromlist=['now']).now()})
 if __name__=='__main__':main()

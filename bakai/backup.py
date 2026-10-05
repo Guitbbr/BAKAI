@@ -12,13 +12,15 @@ def git_binary():
     return 'git'
 def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def source_files():
-    names=subprocess.check_output([git_binary(),'-C',str(ROOT),'ls-files','-z']).decode().split('\0')
+    # Deployed manifest is generated during development; runtime never needs Git or PATH.
+    names=json.loads((ROOT/'config/source-files.json').read_text(encoding='utf-8-sig'))['files']
     for name in names:
         p=Path(name)
         # Allowlisted source/documentation only; never include working tree private extras.
-        if p.suffix.lower() not in ('.py','.md','.html','.ps1','.json','.toml','.csv','.sql') and name!='.gitignore':continue
+        if p.suffix.lower() not in ('.py','.md','.html','.ps1','.json','.toml','.csv','.sql','.txt','.yml','.yaml') and name not in ('.gitignore','.env.example'):continue
         if any(v.lower() in ('data','logs','node_modules','.git','.secrets','venv','cache') for v in p.parts):continue
-        if any(v in name.lower() for v in ('.env','credential','token','password','secret')):continue
+        if name in ('config/local.json','config/build.json'):continue
+        if name!='.env.example' and any(v in name.lower() for v in ('.env','credential','token','password','secret')):continue
         candidate=(ROOT/p)
         if candidate.is_file() and not candidate.is_symlink() and candidate.resolve().is_relative_to(ROOT.resolve()):yield p,candidate
 def create_backup(destination=None):
@@ -33,7 +35,7 @@ def create_backup(destination=None):
             db_target=sqlite3.connect(stage/'bakai.sqlite');db.backup(db_target);db_target.close()
         # Database only stores references, not uploaded content. Uploaded files/reports are private local runtime data.
         metadata={'created_at':datetime.now(timezone.utc).isoformat(),'format':1,'safe_mode':True,'retention_deletion':False,
-                  'commit':subprocess.check_output([git_binary(),'-C',str(ROOT),'rev-parse','HEAD']).decode().strip(),
+                  'commit':json.loads((ROOT/'config/build.json').read_text(encoding='utf-8-sig')).get('commit') if (ROOT/'config/build.json').exists() else 'UNSTAMPED',
                   'excluded':'raw inputs/results/secrets/logs/git objects; offsite copy contains source/docs only'}
         (stage/'metadata.json').write_text(json.dumps(metadata),encoding='utf-8')
         files={str(p.relative_to(stage)).replace('\\','/'):digest(p) for p in stage.rglob('*') if p.is_file()}
@@ -60,7 +62,7 @@ def verify_restore(archive):
         db=sqlite3.connect(folder/'bakai.sqlite')
         integrity=db.execute('PRAGMA integrity_check').fetchone()[0];count=db.execute('SELECT count(*) FROM jobs').fetchone()[0];db.close()
         if integrity!='ok':raise ValueError('Invalid database')
-        subprocess.run([sys.executable,'-c',"from bakai.inspector import FileInspector; r=FileInspector().inspect(b'id;value\\n1;2\\n',schema={'value':'integer'}); assert r['rows']==1"],cwd=folder/'source',check=True,capture_output=True)
+        subprocess.run([sys.executable,'-c',"import sys;from pathlib import Path;sys.path.insert(0,str(Path.cwd()));from bakai.inspector import FileInspector;assert Path(__import__('bakai').__file__).is_relative_to(Path.cwd());r=FileInspector().inspect(b'id;value\\n1;2\\n',schema={'value':'integer'});assert r['rows']==1"],cwd=folder/'source',check=True,capture_output=True)
         return {'integrity':integrity,'files_verified':len(manifest),'jobs_restored':count,'smoke_test':'passed','temporary_restore':True}
 def offsite_source_copy(archive,folder):
     # Separate sanitized artifact: no SQLite, uploads or result payloads in synced storage.

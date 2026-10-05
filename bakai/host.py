@@ -22,6 +22,6 @@ def metrics(interval=0.1):
 def status():
     from datetime import datetime,timezone
     result=metrics();w=health('worker');result['last_heartbeat']=w
-    result['worker_status']='offline'
-    if w and (datetime.now(timezone.utc)-datetime.fromisoformat(w['timestamp'])).total_seconds()<20:result['worker_status']=w.get('status','online')
+    result['worker_status']='OFFLINE'
+    if w and (datetime.now(timezone.utc)-datetime.fromisoformat(w['timestamp'])).total_seconds()<20:result['worker_status']=w.get('status','ONLINE')
     result['backup']=health('backup');result['watchdog']=health('watchdog');return result

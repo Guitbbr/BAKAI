@@ -12,10 +12,16 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('X-Content-Type-Options','nosniff');self.send_header('X-Frame-Options','DENY');self.end_headers();self.wfile.write(data)
     def valid_host(self):return self.headers.get('Host') in ('127.0.0.1:8765','localhost:8765')
     def do_GET(self):
+        try:return self.route_GET()
+        except __import__('sqlite3').OperationalError:return self.reply({'error':'Database temporarily unavailable'},503)
+    def route_GET(self):
         if not self.valid_host():return self.reply({'error':'Invalid host'},403)
         if self.path=='/':return self.reply((ROOT/'apps/web/index.html').read_text(encoding='utf-8').replace('__TOKEN__',TOKEN),kind='text/html')
         if self.path=='/api/health':return self.reply(status())
         if self.path=='/api/jobs':return self.reply(jobs())
+        if self.path=='/api/value':
+            from .value import SQLiteMetricsRepository
+            return self.reply(SQLiteMetricsRepository().summary())
         if re.fullmatch('/api/report/[a-f0-9]{32}',self.path):
             file=DATA/'results'/(self.path.rsplit('/',1)[1]+'.json')
             if file.exists():return self.reply(json.loads(file.read_text(encoding='utf-8')))
@@ -34,8 +40,12 @@ class Handler(BaseHTTPRequestHandler):
                 if len(content)>2_000_000:raise ValueError('File too large')
                 schema=data.get('schema',{})
                 if not isinstance(schema,dict) or any(v not in ('string','number','integer','date') for v in schema.values()):raise ValueError('Invalid schema')
+                baseline=data.get('value_baseline')
+                if baseline is not None:
+                    from .value import validate_baseline
+                    baseline=validate_baseline(baseline)
                 key=LocalStorage().put(content)
-                ident=SQLiteQueue().enqueue({'file':key,'schema':schema,'id_column':data.get('id_column'),'test_data':True})
+                ident=SQLiteQueue().enqueue({'file':key,'schema':schema,'id_column':data.get('id_column'),'test_data':True,'value_baseline':baseline})
                 return self.reply({'id':ident},201)
             if self.path=='/api/backup':
                 from .backup import create_backup

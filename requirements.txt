@@ -1,0 +1,1 @@
+# BAKAI 2.1 uses only the Python standard library. No pip dependencies.

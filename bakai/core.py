@@ -18,14 +18,18 @@ class ManagedConnection(sqlite3.Connection):
         finally:self.close()
 def connect():
     DATA.mkdir(parents=True, exist_ok=True)
-    db = sqlite3.connect(DATA / 'bakai.sqlite', timeout=15,factory=ManagedConnection)
-    db.row_factory = sqlite3.Row
-    db.execute('PRAGMA journal_mode=WAL')
-    db.executescript('''CREATE TABLE IF NOT EXISTS jobs (
+    db = sqlite3.connect(DATA / 'bakai.sqlite', timeout=2,factory=ManagedConnection)
+    try:
+        db.row_factory = sqlite3.Row
+        db.execute('PRAGMA journal_mode=WAL')
+        db.executescript('''CREATE TABLE IF NOT EXISTS jobs (
       id TEXT PRIMARY KEY,type TEXT,created_at TEXT,status TEXT,input TEXT,output TEXT,
       started_at TEXT,finished_at TEXT,error TEXT,worker_id TEXT);
       CREATE TABLE IF NOT EXISTS health (name TEXT PRIMARY KEY,payload TEXT);
+      CREATE TABLE IF NOT EXISTS metrics (job_id TEXT PRIMARY KEY,payload TEXT);
       CREATE INDEX IF NOT EXISTS jobs_status ON jobs(status,created_at);''')
+    except Exception:
+        db.close();raise
     return db
 class Queue(Protocol):
     def enqueue(self, payload: dict) -> str: ...
@@ -35,7 +39,13 @@ class FileStorage(Protocol):
     def get(self, key: str) -> bytes: ...
 class LocalStorage:
     def put(self, data):
+        import shutil
+        if len(data)>2_000_000:raise ValueError('Max file size 2 MB')
+        DATA.mkdir(parents=True,exist_ok=True)
+        if shutil.disk_usage(DATA).free<2_000_000_000:raise OSError('Insufficient disk space')
         key=uuid.uuid4().hex+'.csv'; folder=DATA/'inputs'; folder.mkdir(exist_ok=True)
+        stored=sum(p.stat().st_size for p in folder.iterdir() if p.is_file())
+        if stored+len(data)>200_000_000:raise OSError('Input storage budget exceeded; review files manually')
         (folder/key).write_bytes(data); return key
     def get(self,key):
         if Path(key).name != key or not key.endswith('.csv'): raise ValueError('Invalid storage key')
@@ -44,6 +54,9 @@ class SQLiteQueue:
     def enqueue(self,payload):
         if not isinstance(payload,dict) or not isinstance(payload.get('file'),str): raise ValueError('Missing file')
         LocalStorage().get(payload['file'])
+        if payload.get('value_baseline') is not None:
+            from .value import validate_baseline
+            payload['value_baseline']=validate_baseline(payload['value_baseline'])
         ident=uuid.uuid4().hex
         with connect() as db:
             db.execute('INSERT INTO jobs(id,type,created_at,status,input) VALUES(?,?,?,?,?)',
