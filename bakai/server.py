@@ -22,6 +22,13 @@ class Handler(BaseHTTPRequestHandler):
         if self.path=='/api/value':
             from .value import SQLiteMetricsRepository
             return self.reply(SQLiteMetricsRepository().summary())
+        if self.path=='/api/pilots':
+            from .pilot_engine import PilotEngine,QUESTIONS
+            return self.reply({'pilots':PilotEngine().list(),'questions':QUESTIONS})
+        if self.path=='/api/admin':
+            from .pilot_engine import PilotEngine
+            p=PilotEngine().list()
+            return self.reply({'clients':sorted(set(x['client'] for x in p if not x['demo'])), 'pilots':len([x for x in p if not x['demo'] and x['status'] not in ('DISCOVERY','REJECTED')]),'validated_automations':len([x for x in p if not x['demo'] and x['status']=='VALIDATED']),'mrr_brl':0,'revenue_brl':0,'paying_customers':0,'cloud_deployed':False})
         if re.fullmatch('/api/report/[a-f0-9]{32}',self.path):
             file=DATA/'results'/(self.path.rsplit('/',1)[1]+'.json')
             if file.exists():return self.reply(json.loads(file.read_text(encoding='utf-8')))
@@ -33,6 +40,16 @@ class Handler(BaseHTTPRequestHandler):
             length=int(self.headers.get('Content-Length','0'))
             if not 0<length<2_800_000:raise ValueError('Request too large')
             data=json.loads(self.rfile.read(length))
+            if self.path.startswith('/api/pilot/'):
+                from .pilot_engine import PilotEngine,pricing
+                e=PilotEngine();action=self.path.rsplit('/',1)[1]
+                if action=='discovery':r=e.discover(data)
+                elif action=='analyze':r=e.analyze(data['id'],data)
+                elif action=='review':r=e.review(data['id'],data)
+                elif action=='case':r={'draft':e.case(data['id'])}
+                elif action=='pricing':r=pricing(data)
+                else:raise ValueError('Unknown action')
+                return self.reply(r,201)
             if self.path=='/api/jobs':
                 if data.get('test_data') is not True:raise ValueError('Only test data authorized')
                 if not str(data.get('filename','')).lower().endswith('.csv'):raise ValueError('CSV required')
