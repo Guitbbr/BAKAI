@@ -1,0 +1,49 @@
+import base64, json, re, secrets
+from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
+from .core import ROOT, DATA, jobs, LocalStorage, SQLiteQueue, LoopbackAuth, heartbeat
+from .host import status
+TOKEN=secrets.token_urlsafe(24)
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self,*args):pass
+    def reply(self,value,code=200,kind='application/json'):
+        data=value.encode() if isinstance(value,str) else json.dumps(value,ensure_ascii=False).encode()
+        self.send_response(code);self.send_header('Content-Type',kind+'; charset=utf-8')
+        self.send_header('Content-Length',str(len(data)));self.send_header('Cache-Control','no-store')
+        self.send_header('X-Content-Type-Options','nosniff');self.send_header('X-Frame-Options','DENY');self.end_headers();self.wfile.write(data)
+    def valid_host(self):return self.headers.get('Host') in ('127.0.0.1:8765','localhost:8765')
+    def do_GET(self):
+        if not self.valid_host():return self.reply({'error':'Invalid host'},403)
+        if self.path=='/':return self.reply((ROOT/'apps/web/index.html').read_text(encoding='utf-8').replace('__TOKEN__',TOKEN),kind='text/html')
+        if self.path=='/api/health':return self.reply(status())
+        if self.path=='/api/jobs':return self.reply(jobs())
+        if re.fullmatch('/api/report/[a-f0-9]{32}',self.path):
+            file=DATA/'results'/(self.path.rsplit('/',1)[1]+'.json')
+            if file.exists():return self.reply(json.loads(file.read_text(encoding='utf-8')))
+        return self.reply({'error':'Not found'},404)
+    def do_POST(self):
+        if not LoopbackAuth().allow(self.headers.get('Origin',''),self.headers.get('Host','')) or self.headers.get('X-BAKAI-CSRF')!=TOKEN:
+            return self.reply({'error':'Local origin/token required'},403)
+        try:
+            length=int(self.headers.get('Content-Length','0'))
+            if not 0<length<2_800_000:raise ValueError('Request too large')
+            data=json.loads(self.rfile.read(length))
+            if self.path=='/api/jobs':
+                if data.get('test_data') is not True:raise ValueError('Only test data authorized')
+                if not str(data.get('filename','')).lower().endswith('.csv'):raise ValueError('CSV required')
+                content=base64.b64decode(data['content'],validate=True)
+                if len(content)>2_000_000:raise ValueError('File too large')
+                schema=data.get('schema',{})
+                if not isinstance(schema,dict) or any(v not in ('string','number','integer','date') for v in schema.values()):raise ValueError('Invalid schema')
+                key=LocalStorage().put(content)
+                ident=SQLiteQueue().enqueue({'file':key,'schema':schema,'id_column':data.get('id_column'),'test_data':True})
+                return self.reply({'id':ident},201)
+            if self.path=='/api/backup':
+                from .backup import create_backup
+                return self.reply(create_backup())
+            return self.reply({'error':'Not found'},404)
+        except Exception as e:return self.reply({'error':'Request rejected: '+type(e).__name__},400)
+def main():
+    # Local prototype only; do not expose this server through a tunnel or LAN.
+    heartbeat('host',{'status':'online'})
+    server=ThreadingHTTPServer(('127.0.0.1',8765),Handler);server.daemon_threads=True;server.serve_forever()
+if __name__=='__main__':main()
