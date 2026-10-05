@@ -1,4 +1,6 @@
 {
+  "format": 1,
+  "purpose": "Allowlisted source snapshot without runtime Git",
   "files": [
     ".gitignore",
     "apps/web/index.html",
@@ -19,6 +21,7 @@
     "cloud/schema.sql",
     "cloud/wrangler.example.json",
     "config/example.json",
+    "config/source-files.json",
     "DECISIONS.md",
     "docs/BACKUP_RESTORE_TEST.md",
     "docs/BACKUP_STRATEGY.md",
@@ -43,6 +46,7 @@
     "ROADMAP.md",
     "scripts/Backup-BAKAI.ps1",
     "scripts/Computer-Assist.ps1",
+    "scripts/Measure-ResourceBudget.ps1",
     "scripts/Refresh-SourceManifest.ps1",
     "scripts/Register-Startup.ps1",
     "scripts/Search-Files.ps1",
@@ -52,11 +56,10 @@
     "scripts/stop_bakai.ps1",
     "scripts/validate_reboot.ps1",
     "SECURITY.md",
+    "tests/test_reliability.py",
     "tests/test_system.py",
     "VISION.md",
     "working-sp/AS_IS.md",
     "working-sp/AUTOMATION_OPPORTUNITIES.md"
-  ],
-  "purpose": "Allowlisted source snapshot without runtime Git",
-  "format": 1
+  ]
 }
