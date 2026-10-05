@@ -1,6 +1,5 @@
 {
   "purpose": "Allowlisted source snapshot without runtime Git",
-  "format": 1,
   "files": [
     ".github/workflows/ci.yml",
     ".gitignore",
@@ -68,6 +67,7 @@
     "scripts/status_bakai.ps1",
     "scripts/stop_bakai.cmd",
     "scripts/stop_bakai.ps1",
+    "scripts/Test-CrashRecovery.ps1",
     "scripts/validate_reboot.ps1",
     "SECURITY.md",
     "tests/test_reliability.py",
@@ -77,5 +77,6 @@
     "working-sp/AUTOMATION_OPPORTUNITIES.md",
     "working-sp/PILOT_INTERVIEW.md",
     "working-sp/PILOT_RESULT.md"
-  ]
+  ],
+  "format": 1
 }
