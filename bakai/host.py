@@ -9,6 +9,7 @@ def sample():
     ctypes.windll.kernel32.GetSystemTimes(ctypes.byref(idle),ctypes.byref(kernel),ctypes.byref(user))
     return idle.value,kernel.value+user.value,m
 def metrics(interval=0.1):
+    ctypes.windll.kernel32.GetTickCount64.restype=ctypes.c_ulonglong
     a=sample();time.sleep(interval);b=sample();delta=b[1]-a[1]
     cpu=round(100*(1-(b[0]-a[0])/delta),1) if delta else 0
     disks={}

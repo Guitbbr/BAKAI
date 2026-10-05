@@ -10,3 +10,10 @@ data/
 logs/
 __pycache__/
 node_modules/
+config/local.json
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.partial
+*.zip
+.venv/

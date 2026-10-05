@@ -1,0 +1,56 @@
+import json, os, subprocess, sys, time
+from datetime import datetime, timezone
+from urllib.request import urlopen
+from .core import ROOT, DATA, heartbeat, health
+from .worker import logger
+from .host import metrics
+def main():
+    DATA.mkdir(exist_ok=True,parents=True)
+    # Lifetime exclusive file lock prevents a second supervisor/worker.
+    import msvcrt
+    lock=open(DATA/'supervisor.lock','a+b');lock.write(b'0');lock.flush();lock.seek(0)
+    try:msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
+    except OSError:return
+    children={};attempts={'worker':[],'server':[]};last_backup=0;log=logger('watchdog')
+    try:
+        while True:
+            degraded=[]
+            for name in attempts:
+                child=children.get(name)
+                if child is None or child.poll() is not None:
+                    attempts[name]=[t for t in attempts[name] if time.time()-t<600]
+                    if len(attempts[name])>=3:degraded.append(name+' restart limit');continue
+                    children[name]=subprocess.Popen([sys.executable,'-m','bakai.'+name],cwd=ROOT,
+                        creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0),stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+                    attempts[name].append(time.time());log.info('Started %s',name)
+            w=health('worker')
+            if w and (datetime.now(timezone.utc)-datetime.fromisoformat(w['timestamp'])).total_seconds()>60:degraded.append('worker heartbeat stale')
+            try:
+                with urlopen('http://127.0.0.1:8765/api/health',timeout=3) as response:
+                    if response.status!=200:degraded.append('host health failed')
+            except Exception:degraded.append('host unavailable')
+            disks=metrics()['disks']
+            for name,d in disks.items():
+                if d.get('unavailable') or d.get('free_gb',0)<2:degraded.append(name+' disk unavailable/low')
+            if time.time()-last_backup>3600:
+                backup=health('backup')
+                stale=not backup or (datetime.now(timezone.utc)-datetime.fromisoformat(backup['timestamp'])).total_seconds()>86400
+                if stale:
+                    try:
+                        from .backup import create_backup,verify_restore,offsite_source_copy
+                        r=create_backup();verify_restore(r['path'])
+                        config=ROOT/'config/local.json'
+                        if config.exists():
+                            destination=json.loads(config.read_text()).get('onedrive_backup')
+                            if destination:offsite_source_copy(r['path'],destination)
+                    except Exception as e:degraded.append('backup failed');log.error('backup %s',type(e).__name__)
+                last_backup=time.time()
+            backup=health('backup')
+            if not backup or (datetime.now(timezone.utc)-datetime.fromisoformat(backup['timestamp'])).total_seconds()>90000:degraded.append('backup stale')
+            heartbeat('watchdog',{'status':'DEGRADED' if degraded else 'ONLINE','warnings':degraded,'pid':os.getpid(),'children':{n:p.pid for n,p in children.items()}})
+            time.sleep(10)
+    finally:
+        for p in children.values():
+            if p.poll() is None:p.terminate()
+        lock.close()
+if __name__=='__main__':main()
