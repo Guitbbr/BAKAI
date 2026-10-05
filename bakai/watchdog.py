@@ -11,7 +11,7 @@ def main():
     lock=open(DATA/'supervisor.lock','a+b');lock.write(b'0');lock.flush();lock.seek(0)
     try:msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
     except OSError:return
-    children={};attempts={'worker':[],'server':[]};last_backup=0;log=logger('watchdog')
+    children={};attempts={'worker':[],'server':[]};last_backup=0;last_report=0;log=logger('watchdog')
     try:
         while True:
             degraded=[]
@@ -48,6 +48,10 @@ def main():
             backup=health('backup')
             if not backup or (datetime.now(timezone.utc)-datetime.fromisoformat(backup['timestamp'])).total_seconds()>90000:degraded.append('backup stale')
             heartbeat('watchdog',{'status':'DEGRADED' if degraded else 'ONLINE','warnings':degraded,'pid':os.getpid(),'children':{n:p.pid for n,p in children.items()}})
+            if time.time()-last_report>86400:
+                from .host import status
+                snapshot=status();(DATA/'host-latest.json').write_text(json.dumps(snapshot),encoding='utf-8')
+                logger('daily-health').info(json.dumps(snapshot));last_report=time.time()
             time.sleep(10)
     finally:
         for p in children.values():
