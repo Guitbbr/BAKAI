@@ -41,7 +41,7 @@ def main():
                         r=create_backup();verify_restore(r['path'])
                         config=ROOT/'config/local.json'
                         if config.exists():
-                            destination=json.loads(config.read_text()).get('onedrive_backup')
+                            destination=json.loads(config.read_text(encoding='utf-8-sig')).get('onedrive_backup')
                             if destination:offsite_source_copy(r['path'],destination)
                     except Exception as e:degraded.append('backup failed');log.error('backup %s',type(e).__name__)
                 last_backup=time.time()

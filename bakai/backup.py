@@ -4,9 +4,15 @@ from pathlib import Path
 from .core import ROOT, DATA, connect, heartbeat
 
 DEST=Path('D:/Servidor/Backups/BAKAI')
+def git_binary():
+    config=ROOT/'config/local.json'
+    if config.exists():
+        configured=json.loads(config.read_text(encoding='utf-8-sig')).get('git')
+        if configured and Path(configured).is_file():return configured
+    return 'git'
 def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def source_files():
-    names=subprocess.check_output(['git','-C',str(ROOT),'ls-files','-z']).decode().split('\0')
+    names=subprocess.check_output([git_binary(),'-C',str(ROOT),'ls-files','-z']).decode().split('\0')
     for name in names:
         p=Path(name)
         # Allowlisted source/documentation only; never include working tree private extras.
@@ -27,7 +33,7 @@ def create_backup(destination=None):
             db_target=sqlite3.connect(stage/'bakai.sqlite');db.backup(db_target);db_target.close()
         # Database only stores references, not uploaded content. Uploaded files/reports are private local runtime data.
         metadata={'created_at':datetime.now(timezone.utc).isoformat(),'format':1,'safe_mode':True,'retention_deletion':False,
-                  'commit':subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD']).decode().strip(),
+                  'commit':subprocess.check_output([git_binary(),'-C',str(ROOT),'rev-parse','HEAD']).decode().strip(),
                   'excluded':'raw inputs/results/secrets/logs/git objects; offsite copy contains source/docs only'}
         (stage/'metadata.json').write_text(json.dumps(metadata),encoding='utf-8')
         files={str(p.relative_to(stage)).replace('\\','/'):digest(p) for p in stage.rglob('*') if p.is_file()}
