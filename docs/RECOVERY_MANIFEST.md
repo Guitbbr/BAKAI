@@ -9,3 +9,6 @@ Credenciais identificadas por caminho:
 - C:/ChatGPT/Project Server Cloud/.secrets/cloud-login.json — SECRET FILE FOUND — NOT READ/EXPOSED
 Documentos operacionais consultados com filtragem preventiva de linhas sensíveis. Arquivos de credenciais não abertos.
 D:/Servidor contém estruturas Backups, Cache, Dados e OneDrive-1/2; único arquivo enumerado foi Dados/LEIA-ME.txt. Pasta Dell no OneDrive não comprova backup completo do Alienware.
+
+- C:/ChatGPT/Project Server Cloud/.secrets/htpasswd — SECRET FILE FOUND — NOT READ/EXPOSED
+Pastas Alienware e BAKAI também aparecem no nível raiz do OneDrive com atributos de reparse point. A enumeração por rg não confirmou conteúdo nesses caminhos; pastas virtuais/sob demanda podem estar incompletas. Verificação via conta cloud autenticada permanece pendente.
