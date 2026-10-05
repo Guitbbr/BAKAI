@@ -1,4 +1,5 @@
 # Roadmap por evidência — 05/10/2026 a 03/01/2027
+Work 2.0 entregue: worker local, fila persistente, dashboard, CSV Inspector, supervisão no login e backups com restore testado. Fase cloud continua pendente. Próxima evidência prioritária: responsável WorkingSP valida dados anonimizados e mede ganho, evitando mais telas sem demanda.
 | Janela | Fase / resultado | Evidência para avançar |
 |---|---|---|
 | Dias 0–7 | Phase 0 audit/recovery + Phase 1 foundation | documentos, mapa WorkingSP e amostras disponíveis |

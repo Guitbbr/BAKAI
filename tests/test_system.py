@@ -56,4 +56,8 @@ class SystemTests(unittest.TestCase):
         auth=core.LoopbackAuth();self.assertTrue(auth.allow('http://127.0.0.1:8765','127.0.0.1:8765'))
         self.assertFalse(auth.allow('https://evil.example','127.0.0.1:8765'))
     def test_mock_provider(self):self.assertEqual(core.MockProvider().generate('test')['estimated_cost'],0)
+    def test_config_rejects_remote_exposure(self):
+        self.assertEqual(core.validate_config({'bind':'127.0.0.1','port':8765})['port'],8765)
+        for config in ({'bind':'0.0.0.0'},{'test_data_only':False},{'port':80}):
+            with self.assertRaises(ValueError):core.validate_config(config)
 if __name__=='__main__':unittest.main()

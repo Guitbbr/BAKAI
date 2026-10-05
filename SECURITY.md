@@ -1,4 +1,6 @@
 # Segurança inicial
+Work 2.0: usuário autorizou execução local, tarefa de login, backup selecionado OneDrive e ferramentas Tier A. API só loopback; Host/Origin validados, POST exige token CSRF efêmero, limite 2 MB e confirmação de dados de teste. Configuração de bind externo é rejeitada. Isso não equivale a login ou isolamento multiusuário; qualquer programa local com acesso ao dashboard pode operar o protótipo.
+Somente código/docs/templates vão ao OneDrive. SQLite e conteúdo enviado ficam fora da sincronização. Nenhuma credencial nova persistida, cookies/password managers não consultados. Remoto existente não alterado. Não expor o servidor padrão HTTP por LAN/túnel/cloud.
 Nenhum segredo, dado operacional privado ou backup no Git. MFA nas contas cloud; privilégio mínimo; credenciais em vault/secret manager, nunca plaintext no projeto.
 Sem pagamentos, mensagens a clientes, alteração de conta, produção, firewall, portas de roteador, exclusão ou formatação nesta rodada. Ações externas exigem confirmação conforme prompt master.
 Dados de piloto inicialmente sintéticos/anonimizados. Antes de dados reais definir finalidade, acesso, retenção, descarte, responsável, base legal aplicável e fornecedores; revisão de privacidade pendente, sem alegar conformidade LGPD.

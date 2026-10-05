@@ -7,6 +7,11 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = Path(os.environ.get('BAKAI_DATA', ROOT / 'data')).resolve()
 WORKER_ID = 'BAKAI-WORKER-01'
 def now(): return datetime.now(timezone.utc).isoformat()
+def validate_config(config):
+    if config.get('bind','127.0.0.1')!='127.0.0.1' or config.get('port',8765)!=8765:
+        raise ValueError('Local prototype requires loopback port 8765')
+    if config.get('test_data_only',True) is not True:raise ValueError('Only test data supported')
+    return config
 class ManagedConnection(sqlite3.Connection):
     def __exit__(self,*args):
         try:return super().__exit__(*args)

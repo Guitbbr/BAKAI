@@ -20,7 +20,7 @@ def source_files():
         if any(v.lower() in ('data','logs','node_modules','.git','.secrets','venv','cache') for v in p.parts):continue
         if any(v in name.lower() for v in ('.env','credential','token','password','secret')):continue
         candidate=(ROOT/p)
-        if candidate.is_file() and not candidate.is_symlink():yield p,candidate
+        if candidate.is_file() and not candidate.is_symlink() and candidate.resolve().is_relative_to(ROOT.resolve()):yield p,candidate
 def create_backup(destination=None):
     dest=Path(destination) if destination else DEST
     dest.mkdir(parents=True,exist_ok=True)
@@ -67,8 +67,13 @@ def offsite_source_copy(archive,folder):
     destination=Path(folder);destination.mkdir(parents=True,exist_ok=True)
     target=destination/(Path(archive).stem+'_source_only.zip')
     with zipfile.ZipFile(archive) as src,zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED) as out:
+        manifest={}
         for name in src.namelist():
-            if name.startswith('source/') or name=='metadata.json':out.writestr(name,src.read(name))
+            if name.startswith('source/') or name=='metadata.json':
+                data=src.read(name);out.writestr(name,data);manifest[name]=hashlib.sha256(data).hexdigest()
+        out.writestr('source-manifest.json',json.dumps(manifest))
+    with zipfile.ZipFile(target) as check:
+        if check.testzip() is not None:raise ValueError('Offsite archive CRC error')
     return {'path':str(target),'sha256':digest(target),'cloud_upload_verified':False,'database_included':False}
 if __name__=='__main__':
     r=create_backup();print(json.dumps({'backup':r,'restore':verify_restore(r['path'])}))

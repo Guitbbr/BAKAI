@@ -1,5 +1,5 @@
 import json, logging, logging.handlers, time
-from .core import DATA, SQLiteQueue, LocalStorage, heartbeat
+from .core import DATA, SQLiteQueue, LocalStorage, heartbeat, jobs
 from .inspector import FileInspector
 def logger(name):
     DATA.mkdir(exist_ok=True,parents=True);folder=DATA/'logs';folder.mkdir(exist_ok=True)
@@ -23,7 +23,7 @@ def execute(job,queue):
         queue.finish(job['id'],error='Validation/processing error: '+type(e).__name__)
         logger('worker').error('job %s failed %s',job['id'],type(e).__name__)
 def main():
-    queue=SQLiteQueue();queue.recover();last=None
+    queue=SQLiteQueue();queue.recover();history=jobs();last=history[0]['id'] if history else None
     while True:
         heartbeat('worker',{'status':'idle','pid':__import__('os').getpid(),'last_job':last})
         job=queue.claim()

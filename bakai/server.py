@@ -1,6 +1,6 @@
 import base64, json, re, secrets
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
-from .core import ROOT, DATA, jobs, LocalStorage, SQLiteQueue, LoopbackAuth, heartbeat
+from .core import ROOT, DATA, jobs, LocalStorage, SQLiteQueue, LoopbackAuth, heartbeat, validate_config
 from .host import status
 TOKEN=secrets.token_urlsafe(24)
 class Handler(BaseHTTPRequestHandler):
@@ -44,6 +44,8 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as e:return self.reply({'error':'Request rejected: '+type(e).__name__},400)
 def main():
     # Local prototype only; do not expose this server through a tunnel or LAN.
+    config=ROOT/'config/local.json'
+    if config.exists():validate_config(json.loads(config.read_text(encoding='utf-8-sig')))
     heartbeat('host',{'status':'online'})
     server=ThreadingHTTPServer(('127.0.0.1',8765),Handler);server.daemon_threads=True;server.serve_forever()
 if __name__=='__main__':main()

@@ -34,15 +34,16 @@ def main():
                 if d.get('unavailable') or d.get('free_gb',0)<2:degraded.append(name+' disk unavailable/low')
             if time.time()-last_backup>3600:
                 backup=health('backup')
-                stale=not backup or (datetime.now(timezone.utc)-datetime.fromisoformat(backup['timestamp'])).total_seconds()>86400
+                stale=last_backup==0 or not backup or (datetime.now(timezone.utc)-datetime.fromisoformat(backup['timestamp'])).total_seconds()>86400
                 if stale:
                     try:
                         from .backup import create_backup,verify_restore,offsite_source_copy
-                        r=create_backup();verify_restore(r['path'])
+                        r=create_backup();restore=verify_restore(r['path']);offsite=None
                         config=ROOT/'config/local.json'
                         if config.exists():
                             destination=json.loads(config.read_text(encoding='utf-8-sig')).get('onedrive_backup')
-                            if destination:offsite_source_copy(r['path'],destination)
+                            if destination:offsite=offsite_source_copy(r['path'],destination)
+                        heartbeat('backup',{**r,'restore_test':restore,'offsite':offsite})
                     except Exception as e:degraded.append('backup failed');log.error('backup %s',type(e).__name__)
                 last_backup=time.time()
             backup=health('backup')
