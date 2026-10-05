@@ -4,12 +4,6 @@ from pathlib import Path
 from .core import ROOT, DATA, connect, heartbeat
 
 DEST=Path('D:/Servidor/Backups/BAKAI')
-def git_binary():
-    config=ROOT/'config/local.json'
-    if config.exists():
-        configured=json.loads(config.read_text(encoding='utf-8-sig')).get('git')
-        if configured and Path(configured).is_file():return configured
-    return 'git'
 def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def source_files():
     # Deployed manifest is generated during development; runtime never needs Git or PATH.
@@ -17,10 +11,10 @@ def source_files():
     for name in names:
         p=Path(name)
         # Allowlisted source/documentation only; never include working tree private extras.
-        if p.suffix.lower() not in ('.py','.md','.html','.ps1','.json','.toml','.csv','.sql','.txt','.yml','.yaml') and name not in ('.gitignore','.env.example'):continue
+        if p.suffix.lower() not in ('.py','.md','.html','.ps1','.cmd','.json','.toml','.csv','.sql','.txt','.yml','.yaml') and name!='.gitignore' and p.name!='.env.example':continue
         if any(v.lower() in ('data','logs','node_modules','.git','.secrets','venv','cache') for v in p.parts):continue
         if name in ('config/local.json','config/build.json'):continue
-        if name!='.env.example' and any(v in name.lower() for v in ('.env','credential','token','password','secret')):continue
+        if p.name!='.env.example' and any(v in name.lower() for v in ('.env','credential','token','password','secret')):continue
         candidate=(ROOT/p)
         if candidate.is_file() and not candidate.is_symlink() and candidate.resolve().is_relative_to(ROOT.resolve()):yield p,candidate
 def create_backup(destination=None):

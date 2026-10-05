@@ -43,10 +43,14 @@ def main():
                         if config.exists():
                             destination=json.loads(config.read_text(encoding='utf-8-sig')).get('onedrive_backup')
                             if destination:offsite=offsite_source_copy(r['path'],destination)
-                        heartbeat('backup',{**r,'restore_test':restore,'offsite':offsite})
-                    except Exception as e:degraded.append('backup failed');log.error('backup %s',type(e).__name__)
+                        heartbeat('backup',{**r,'restore_test':restore,'offsite':offsite});heartbeat('backup_error',{'active':False})
+                    except Exception as e:
+                        degraded.append('backup failed');log.error('backup %s',type(e).__name__)
+                        heartbeat('backup_error',{'active':True,'error_type':type(e).__name__})
                 last_backup=time.time()
             backup=health('backup')
+            failure=health('backup_error')
+            if failure and failure.get('active'):degraded.append('last backup validation failed')
             if not backup or (datetime.now(timezone.utc)-datetime.fromisoformat(backup['timestamp'])).total_seconds()>90000:degraded.append('backup stale')
             heartbeat('watchdog',{'status':'DEGRADED' if degraded else 'ONLINE','warnings':degraded,'pid':os.getpid(),'children':{n:p.pid for n,p in children.items()}})
             if time.time()-last_report>86400:

@@ -47,7 +47,7 @@ class SystemTests(unittest.TestCase):
         self.assertEqual(result['jobs_restored'],1)
         off=offsite_source_copy(backup['path'],core.DATA/'offsite')
         with zipfile.ZipFile(off['path']) as z:self.assertNotIn('bakai.sqlite',z.namelist())
-        with zipfile.ZipFile(backup['path']) as z:self.assertFalse(any('inputs/' in n or '.env' in n or '.secrets' in n for n in z.namelist()))
+        with zipfile.ZipFile(backup['path']) as z:self.assertFalse(any('inputs/' in n or ('.env' in n and Path(n).name!='.env.example') or '.secrets' in n for n in z.namelist()))
     def test_malicious_restore_path(self):
         p=core.DATA/'evil.zip'
         with zipfile.ZipFile(p,'w') as z:z.writestr('../escape','bad')

@@ -24,4 +24,4 @@ def status():
     result=metrics();w=health('worker');result['last_heartbeat']=w
     result['worker_status']='OFFLINE'
     if w and (datetime.now(timezone.utc)-datetime.fromisoformat(w['timestamp'])).total_seconds()<20:result['worker_status']=w.get('status','ONLINE')
-    result['backup']=health('backup');result['watchdog']=health('watchdog');return result
+    result['backup']=health('backup');result['backup_error']=health('backup_error');result['watchdog']=health('watchdog');return result

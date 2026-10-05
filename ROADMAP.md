@@ -1,13 +1,19 @@
-# Roadmap por evidência — 05/10/2026 a 03/01/2027
-Work 2.0 entregue: worker local, fila persistente, dashboard, CSV Inspector, supervisão no login e backups com restore testado. Fase cloud continua pendente. Próxima evidência prioritária: responsável WorkingSP valida dados anonimizados e mede ganho, evitando mais telas sem demanda.
-| Janela | Fase / resultado | Evidência para avançar |
-|---|---|---|
-| Dias 0–7 | Phase 0 audit/recovery + Phase 1 foundation | documentos, mapa WorkingSP e amostras disponíveis |
-| Dias 8–14 | Phase 2 controle cloud mínimo | Git privado, admin autenticado e export/restauração testada, mediante intervenção de login |
-| Dias 15–30 | Phase 3 primeira automação | validador demonstrado com referência humana e tempo medido |
-| Dias 31–45 | Phase 4 piloto WorkingSP | responsável usa, aprova resultado e relata exceções |
-| Dias 46–60 | Phase 5 mensuração/case autorizado | três ciclos, ganho líquido e custo de suporte conhecidos |
-| Dias 61–90 | Phase 6 cliente externo | entrevistas/proposta; meta cliente pagante e R$1.000 recebidos, sem garantia |
-Phase 7 reutilização: somente após segundo caso semelhante. Phase 8 portal: quando acesso de clientes for necessário. Phase 9 plataforma recorrente: após manutenção e margem sustentáveis.
-Dogfood candidato: Career/Radar com dataset autorizado ou sintético para deduplicação/ranking determinístico; adiar até piloto. Jornal exige fontes/entrega/IA e amplia dependências. Project Cash ainda tem escopo incerto.
-Gates: sem usuário até dia 30, suspender expansão; sem ganho líquido no piloto, revisar hipótese; sem intenção de compra após cinco conversas qualificadas, ajustar oferta. Metas de conversa são propostas, não resultados realizados.
+# Roadmap por evidência — 2.1
+NOW (máximo cinco):
+1. Validar reboot real após autorização; tarefa inicia após login, com Python próprio.
+2. Guilherme/WorkingSP responde entrevista e fornece um CSV anonimizado autorizado.
+3. Comparar manual × BAKAI × revisão em três ciclos, contabilizando falsos positivos e valor líquido.
+4. Oferecer Process Check com escopo e hipótese de preço para testar disposição de pagar.
+5. Confirmar offsite e restauração de outra máquina quando houver acesso autorizado; manter limites/backup local.
+
+NEXT (máximo cinco):
+1. Ajustar regras do Data Check ao primeiro processo confirmado.
+2. Autenticar GitHub e aprovar repositório privado antes de push.
+3. Implementar API cloud/auth/RLS mínima após necessidade de acesso remoto do piloto.
+4. Migrar jobs/metrics/storage com teste de export/restauração, tornando cloud autoridade.
+5. Converter segundo caso semelhante em template e testar Care com manutenção/margem reais.
+
+LATER: XLSX se primeiro cliente precisar; portal cliente após necessidade de acesso; worker antes de login mediante conta/serviço apropriado; benchmark prolongado; backup de objetos operacional criptografado offsite; automação interna única para dogfood.
+KILL/ADIAR agora: editor visual, oito microsserviços, Kubernetes, Kafka/RabbitMQ/Redis, LLM local como requisito, PDF/DOCX sem comprador, integração bancária sem autorização, dashboards extras/branding/animações, reconstrução de projetos pessoais sem ganho comercial.
+Stop rule: worker/dashboard/Data Check/backup/Value Meter suficientes → parar expansão horizontal e validar com humano real.
+Meta: primeiro cliente pagante e R$1.000 recebidos acumulados. Horizonte original de 90 dias (05/10/2026 a 03/01/2027) é hipótese, não garantia. Sem evidência de ganho ou disposição de pagar, mudar processo/oferta antes de construir mais.

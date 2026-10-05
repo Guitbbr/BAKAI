@@ -14,4 +14,17 @@ create table if not exists bakai_jobs (
  worker_id text
 );
 alter table bakai_jobs enable row level security;
+create table if not exists bakai_metrics (
+ job_id text primary key references bakai_jobs(id),
+ client_id uuid not null,
+ payload jsonb not null
+);
+alter table bakai_metrics enable row level security;
+create table if not exists bakai_workers (
+ worker_id text primary key,
+ client_id uuid not null,
+ last_seen timestamptz not null,
+ payload jsonb not null
+);
+alter table bakai_workers enable row level security;
 -- No policies: fail closed for normal authenticated clients until ownership rules are reviewed.
