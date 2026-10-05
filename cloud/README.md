@@ -1,5 +1,4 @@
-# Preparação cloud
-Somente propostas de esquema e configuração. Não há app TypeScript cloud nesta entrega; o main do exemplo Wrangler ainda deve ser implementado.
-SQLiteQueue, FileStorage, Database, Auth e AIProvider representam os pontos de troca. Adaptadores Postgres/Supabase e autenticação real ainda não implementados.
-Nunca exponha o HTTP server padrão deste MVP na internet. Migração requer API de produção autenticada, tenant ownership/RLS, TLS, quotas, leases e idempotência.
-GitHub CLI portable em C:/BAKAI/tools/GitHubCLI/bin/gh.exe. Nenhum login, repositório externo ou serviço foi criado.
+# Control Plane Work 3.0
+Candidato Cloudflare em src/index.js, dashboard admin em src/admin.js, migration inicial e seed fictício. Nada publicado ou aplicado. API /api/admin verifica usuário Supabase e ADMIN_USER_ID; worker recebe token separado limitado a heartbeat/claim/finish. Chave privilegiada fica no servidor.
+Testes locais: node --test cloud/tests.mjs. Sem dependências npm. Runtime Node é ferramenta de desenvolvimento, não requisito do MiniPC worker.
+A integração Postgres/Auth real ainda requer ambiente autenticado, isolamento, quotas, export/restauração e aprovação de publicação. Não usar HTTP local na internet. Ver docs/CLOUD_BRIDGE.md e docs/CLOUD_READINESS.md.

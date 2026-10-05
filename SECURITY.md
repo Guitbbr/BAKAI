@@ -5,3 +5,5 @@ Nenhum segredo, dado operacional privado ou backup no Git. MFA nas contas cloud;
 Sem pagamentos, mensagens a clientes, alteração de conta, produção, firewall, portas de roteador, exclusão ou formatação nesta rodada. Ações externas exigem confirmação conforme prompt master.
 Dados de piloto inicialmente sintéticos/anonimizados. Antes de dados reais definir finalidade, acesso, retenção, descarte, responsável, base legal aplicável e fornecedores; revisão de privacidade pendente, sem alegar conformidade LGPD.
 Logs sem dados pessoais desnecessários; rotacionar credenciais caso exposição comprovada, não copiar segredos existentes. Backup criptografado com chave recuperável separada. Isolamento de clientes testado antes de portal.
+
+Work 3: formulário permite cópia CSV anonimizada explicitamente autorizada no piloto; a área Files continua dados de teste. Bridge DEV só loopback, produção exige HTTPS sem redirect, allowlist e lease. Guard DEV aprova hash com validade; sem ações externas sensíveis implementadas. Segredos não entram no Git. Schema/admin/API candidata precisam testes de provider antes de exposição.

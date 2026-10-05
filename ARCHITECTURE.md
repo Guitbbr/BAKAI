@@ -19,3 +19,5 @@ Dashboard inicial: Overview, Clients, Automations, Runs, Approvals, Workers, Met
 Métricas: runs, sucesso, falhas, intervenções, minutos/valor economizados, custo IA/cloud/worker, margem bruta e tempo de implantação; distinguir estimativa de medição. Negócio: clientes pagantes, receita recebida e recorrência.
 
 Work 2.1: Parser/Schema/Rules/Findings/Report compõem Data Check. Protocolos JobRepository, FileStorage, MetricsRepository e WorkerRegistry isolam armazenamento; somente implementações locais existem. Value Meter persiste métricas por execução, separa demo/real e evidência ESTIMATED/MEASURED.
+
+Work 3: control plane DEV separado, bridge HTTP outbound e outbox; RunRepository/ApprovalRepository/AuthProvider adicionados. Migração de estado real para cloud ainda não feita. API Cloudflare candidata em JavaScript ES modules, sem build/dependências; TypeScript dispensado nesta prova mínima, sem alterar arquitetura. Pilot Engine privado local incluído no backup SQLite, CSV declarativo e Value Meter.

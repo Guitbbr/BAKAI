@@ -17,6 +17,7 @@ export default {async fetch(request,env){
    await db(env,'rpc/bakai_finish',{p_id:p.ident,p_worker:env.WORKER_ID,p_lease:p.lease,p_result:p.result,p_error:p.error});return reply({ok:true});
   }
   if(path==='/api/admin'&&request.method==='GET'){
+   if(!auth.startsWith('Bearer ')||auth.length<8)return reply({error:'Unauthorized'},403);
    const r=await fetch(env.SUPABASE_URL+'/auth/v1/user',{headers:{apikey:env.SUPABASE_PUBLISHABLE_KEY,Authorization:auth}});
    if(!r.ok)return reply({error:'Unauthorized'},403);const user=await r.json();if(!env.ADMIN_USER_ID||user.id!==env.ADMIN_USER_ID)return reply({error:'Forbidden'},403);
    const [workers,jobs,clients,runs,automations,metrics,projects]=await Promise.all(['bakai_workers?select=*','bakai_jobs?select=id,status,type,created_at&order=created_at.desc&limit=100','bakai_clients?select=*','bakai_runs?select=id,status,finished_at&limit=100','bakai_automations?select=id,name,template','bakai_metrics?select=job_id,payload&limit=100','bakai_projects?select=id,name,client_id'].map(p=>db(env,p,undefined,'GET')));

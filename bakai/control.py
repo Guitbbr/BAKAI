@@ -69,3 +69,14 @@ class StateStore:
     def jobs(self):
         with self.db() as d:return [{'id':r['id'],'status':r['status'],'type':json.loads(r['payload'])['type'],'worker_id':r['worker']} for r in d.execute('SELECT * FROM cloud_jobs ORDER BY rowid DESC LIMIT 100')]
     def snapshot(self):return {'mode':'DEV','workers':self.workers(),'jobs':self.jobs(),'clients':self.entities('Client'),'automations':self.entities('Automation'),'runs':self.entities('Run')}
+class StateRunRepository:
+    def __init__(self,store):self.store=store
+    def put(self,ident,payload):self.store.put_entity('Run',ident,payload)
+    def get(self,ident):return next((x for x in self.store.entities('Run') if x['id']==ident),None)
+class StateApprovalRepository:
+    def __init__(self,store):self.store=store
+    def request(self,job_id,payload):
+        with self.store.db() as d:r=d.execute('SELECT payload FROM cloud_jobs WHERE id=?',(job_id,)).fetchone()
+        if not r or payload_hash(json.loads(r[0]))!=payload_hash(payload):raise ValueError('Approval payload mismatch')
+        self.store.put_entity('Approval',job_id,{'job_id':job_id,'payload_hash':payload_hash(payload),'status':'PENDING','expires':time.time()+86400})
+    def approve(self,ident,payload_hash):self.store.approve(ident,payload_hash)

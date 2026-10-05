@@ -10,3 +10,6 @@ DECISION: sem LLM local/WSL/Docker agora. WHY: N5095 e foco em valor. ALTERNATIV
 
 ## Work 2.1
 Python independente; backup usa allowlist de fonte sem Git operacional. CSV primeiro, XLSX futuro. Value Meter separa estimativa/medição e demo/real. Sem expansão horizontal até entrevista e amostra autorizada. Reboot permanece PENDING USER; cloud sem publicação.
+
+## Work 3
+Control plane DEV separado e polling outbound, sem serviço permanente adicional. JavaScript ES modules na API cloud candidata dispensa build para esta prova. Postgres/RLS/ADMIN propostos, não aplicados. XLSX adiado com razões em DATA_CHECK_TEMPLATES.md. Publicação/login/reboot pendentes não bloqueiam provas locais.

@@ -13,8 +13,8 @@ class HTTPTransport:
         class NoRedirect(urllib.request.HTTPRedirectHandler):
             def redirect_request(self,*args,**kwargs):raise ValueError('Redirect rejected')
         with urllib.request.build_opener(NoRedirect).open(r,timeout=10) as response:
-            raw=response.read(300_001)
-            if len(raw)>300_000:raise ValueError('Response too large')
+            raw=response.read(2_800_001)
+            if len(raw)>2_800_000:raise ValueError('Response too large')
             return json.loads(raw)
 class Bridge:
     def __init__(self,transport,outbox,worker_id):
@@ -35,6 +35,7 @@ class Bridge:
                 self.transport.call('/heartbeat',{**hb,'status':'BUSY','current_job':claim['id']})
                 try:result=self.execute(validate_job(claim['job']));error=False
                 except Exception as e:result={'error':type(e).__name__};error=True
+                if len(json.dumps(result))>250_000:result={'error':'Report exceeds bounded cloud result size'};error=True
                 result_payload={'ident':claim['id'],'worker':self.worker_id,'lease':claim['lease'],'result':result,'error':error}
                 file=self.outbox/(claim['id']+'.json');pending=file.with_suffix('.partial');pending.write_text(json.dumps(result_payload));pending.replace(file)
                 self.transport.call('/finish',result_payload);file.rename(file.with_suffix('.sent'))

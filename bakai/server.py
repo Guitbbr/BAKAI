@@ -28,7 +28,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path=='/api/admin':
             from .pilot_engine import PilotEngine
             p=PilotEngine().list()
-            return self.reply({'clients':sorted(set(x['client'] for x in p if not x['demo'])), 'pilots':len([x for x in p if not x['demo'] and x['status'] not in ('DISCOVERY','REJECTED')]),'validated_automations':len([x for x in p if not x['demo'] and x['status']=='VALIDATED']),'mrr_brl':0,'revenue_brl':0,'paying_customers':0,'cloud_deployed':False})
+            return self.reply({'clients':sorted(set(x['client'] for x in p if not x['demo'])), 'pilots':len([x for x in p if not x['demo'] and x['status'] not in ('DISCOVERY','REJECTED')]),'validated_automations':len([x for x in p if not x['demo'] and x['status']=='VALIDATED']),'estimated_client_savings_brl':round(sum(x.get('value',{}).get('net_value',0) for x in p if not x['demo'] and x['status']=='VALIDATED'),2),'mrr_brl':0,'revenue_brl':0,'paying_customers':0,'cloud_deployed':False})
         if re.fullmatch('/api/report/[a-f0-9]{32}',self.path):
             file=DATA/'results'/(self.path.rsplit('/',1)[1]+'.json')
             if file.exists():return self.reply(json.loads(file.read_text(encoding='utf-8')))

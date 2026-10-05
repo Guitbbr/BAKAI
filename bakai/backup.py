@@ -11,7 +11,7 @@ def source_files():
     for name in names:
         p=Path(name)
         # Allowlisted source/documentation only; never include working tree private extras.
-        if p.suffix.lower() not in ('.py','.md','.html','.ps1','.cmd','.json','.toml','.csv','.sql','.txt','.yml','.yaml') and name!='.gitignore' and p.name!='.env.example':continue
+        if p.suffix.lower() not in ('.py','.js','.mjs','.md','.html','.ps1','.cmd','.json','.toml','.csv','.sql','.txt','.yml','.yaml') and name!='.gitignore' and p.name!='.env.example':continue
         if any(v.lower() in ('data','logs','node_modules','.git','.secrets','venv','cache') for v in p.parts):continue
         if name in ('config/local.json','config/build.json'):continue
         if p.name!='.env.example' and any(v in name.lower() for v in ('.env','credential','token','password','secret')):continue
@@ -27,7 +27,7 @@ def create_backup(destination=None):
             target=stage/'source'/relative;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(source,target)
         with connect() as db:
             db_target=sqlite3.connect(stage/'bakai.sqlite');db.backup(db_target);db_target.close()
-        # Database only stores references, not uploaded content. Uploaded files/reports are private local runtime data.
+        # Database includes private discovery/metrics and sample references; source-only offsite excludes it.
         metadata={'created_at':datetime.now(timezone.utc).isoformat(),'format':1,'safe_mode':True,'retention_deletion':False,
                   'commit':json.loads((ROOT/'config/build.json').read_text(encoding='utf-8-sig')).get('commit') if (ROOT/'config/build.json').exists() else 'UNSTAMPED',
                   'excluded':'raw inputs/results/secrets/logs/git objects; offsite copy contains source/docs only'}
