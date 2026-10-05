@@ -60,6 +60,7 @@
                   "docs/OFFER_V1_INTERNAL.md",
                   "docs/OFFSITE_WORK_4.md",
                   "docs/PILOT_ENGINE.md",
+                  "docs/POST_WORK_4_INCREMENTAL.md",
                   "docs/PROJECT_INVENTORY.csv",
                   "docs/PROPOSAL_TEMPLATE.md",
                   "docs/REBOOT_TEST.md",
@@ -90,6 +91,7 @@
                   "scripts/Computer-Assist.ps1",
                   "scripts/deploy_cloud.ps1",
                   "scripts/Measure-ResourceBudget.ps1",
+                  "scripts/reboot_probe.py",
                   "scripts/Refresh-SourceManifest.ps1",
                   "scripts/Register-Startup.ps1",
                   "scripts/Search-Files.ps1",
@@ -112,6 +114,7 @@
                   "working-sp/PILOT_COLLECTION_GUIDE.md",
                   "working-sp/PILOT_EVIDENCE_WORKSHEET.md",
                   "working-sp/PILOT_INTERVIEW.md",
+                  "working-sp/PILOT_NEXT_STEP.md",
                   "working-sp/PILOT_RESULT.md"
               ]
 }
