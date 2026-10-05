@@ -4,6 +4,14 @@
 .dev.vars.*
 !.env.example
 .secrets/
+secrets/
+tokens/
+client-data/
+pilot-data/
+uploads/
+results/
+working-sp/CASE_STUDY_PRIVATE.md
+working-sp/*.private.*
 credentials*
 *.key
 *.pem

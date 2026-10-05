@@ -20,8 +20,8 @@ export default {async fetch(request,env){
    if(!auth.startsWith('Bearer ')||auth.length<8)return reply({error:'Unauthorized'},403);
    const r=await fetch(env.SUPABASE_URL+'/auth/v1/user',{headers:{apikey:env.SUPABASE_PUBLISHABLE_KEY,Authorization:auth}});
    if(!r.ok)return reply({error:'Unauthorized'},403);const user=await r.json();if(!env.ADMIN_USER_ID||user.id!==env.ADMIN_USER_ID)return reply({error:'Forbidden'},403);
-   const [workers,jobs,clients,runs,automations,metrics,projects]=await Promise.all(['bakai_workers?select=*','bakai_jobs?select=id,status,type,created_at&order=created_at.desc&limit=100','bakai_clients?select=*','bakai_runs?select=id,status,finished_at&limit=100','bakai_automations?select=id,name,template','bakai_metrics?select=job_id,payload&limit=100','bakai_projects?select=id,name,client_id'].map(p=>db(env,p,undefined,'GET')));
-   return reply({workers:workers.map(w=>({...w,status:Date.now()-Date.parse(w.last_seen)>30000?'OFFLINE':w.payload.status})),jobs,clients,runs,automations,metrics,projects,business:{revenue_brl:0,paying_customers:0,mrr_brl:0,note:"No commercial ledger configured"}});
+   const [workers,jobs,clients,runs,automations,metrics,projects,pilots]=await Promise.all(['bakai_workers?select=*','bakai_jobs?select=id,status,type,created_at&order=created_at.desc&limit=100','bakai_clients?select=*','bakai_runs?select=id,status,finished_at&limit=100','bakai_automations?select=id,name,template','bakai_metrics?select=job_id,payload&limit=100','bakai_projects?select=id,name,client_id','bakai_pilots?select=id,process_name,status,demo,summary,updated_at&limit=100'].map(p=>db(env,p,undefined,'GET')));
+   return reply({workers:workers.map(w=>({...w,status:Date.now()-Date.parse(w.last_seen)>30000?'OFFLINE':w.payload.status})),jobs,clients,runs,automations,metrics,projects,pilots,business:{revenue_brl:0,paying_customers:0,mrr_brl:0,note:"No commercial ledger configured"}});
   }
   return reply({error:'Not found'},404);
  }catch{return reply({error:'Request rejected'},400)}

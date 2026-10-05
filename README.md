@@ -13,3 +13,5 @@ Leia docs/WORK_3_REPORT.md, docs/NEXT_ACTIONS.md, docs/HOST_SETUP.md e working-s
 Testes: runtime configurado em config/local.json, -m unittest discover -s tests -v. Biblioteca padrão, sem pip.
 
 Pilot oferece entrevista, cópia autorizada, template e revisão. Bridge/control plane DEV funcionam por HTTP loopback; cloud candidato preparado sem deploy. Mobile testado em 390 px; acesso no celular depende da publicação segura pendente. XLSX adiado com motivo documentado.
+
+Work4: baseline reafirmado,36 testes Python e6 cloud JS. Coleta real e login/publicação pendentes; começar por working-sp/PILOT_COLLECTION_GUIDE.md e docs/WORK_4_REPORT.md. Nenhuma evidência econômica real adicionada.

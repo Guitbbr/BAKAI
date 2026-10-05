@@ -1,0 +1,5 @@
+# Automation Factory mínima — conceito, sem editor
+DISCOVERY → PROCESS MODEL → DATA INPUT → RULES → AUTOMATION TEMPLATE → TEST → HUMAN REVIEW → DEPLOY → MEASURE.
+Cada etapa registra entrada, responsável, evidência e condição de aceite. Recipe em examples/automation-recipe.example.json é demonstração declarativa; não é novo executor. Lógica reutilizável já existe no Data Check. Template de cliente só nasce depois de resultado real; se regra não generalizar, manter custom.
+AI strategy: determinístico primeiro. Classificação/extração/resumo/transformação textual podem justificar modelo barato e escalada para modelo mais forte somente com benchmark, política de dados e teto de custo. MockProvider atual não usa IA externa. Não instalar modelo grande, chamar provider ou construir router adicional antes de necessidade comprovada. Registrar custo/revisão/erro se IA vier a ser necessária.
+Computer Assist congelado: saúde, backup, watchdog e diagnóstico existentes. Observabilidade atual basta: erro, job falho, heartbeat vencido e falha de backup.

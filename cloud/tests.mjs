@@ -21,3 +21,8 @@ test('admin check rejects another authenticated user',async()=>{
  const original=globalThis.fetch;globalThis.fetch=async()=>new Response('{"id":"other"}');
  try{assert.equal((await worker.fetch(new Request('https://dev/api/admin',{headers:{Authorization:'Bearer user-token'}}),env)).status,403)}finally{globalThis.fetch=original}
 });
+test('authorized admin reads pilot summaries, no raw file upload',async()=>{
+ const original=globalThis.fetch;const paths=[];
+ globalThis.fetch=async url=>{paths.push(url);return new Response(url.includes('/auth/v1/user')?'{"id":"admin"}':'[]')};
+ try{const r=await worker.fetch(new Request('https://dev/api/admin',{headers:{Authorization:'Bearer user-token'}}),env);assert.equal(r.status,200);const data=await r.json();assert.deepEqual(data.pilots,[]);assert(paths.some(p=>p.includes('bakai_pilots?select=id,process_name,status,demo,summary,updated_at')))}finally{globalThis.fetch=original}
+});

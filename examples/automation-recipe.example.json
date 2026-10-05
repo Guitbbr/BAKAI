@@ -1,0 +1,13 @@
+{
+  "demo": true,
+  "executable": false,
+  "name": "DATA_QUALITY_CHECK_EXAMPLE",
+  "client": "DEMO",
+  "trigger": "MANUAL_AUTHORIZED_COPY",
+  "input_type": "CSV",
+  "rules": {"required_columns": ["id"], "unique_columns": ["id"], "max_rows": 10000},
+  "steps": ["VALIDATE_INPUT", "DATA_CHECK", "REPORT"],
+  "approval_policy": "HUMAN_REVIEW_REQUIRED",
+  "output": "EXCEPTIONS_REPORT",
+  "value_metric": "NET_MINUTES_AND_ESTIMATED_BRL_PER_CYCLE"
+}
