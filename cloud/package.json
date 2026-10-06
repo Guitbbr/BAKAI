@@ -1,1 +1,1 @@
-{"name":"bakai-control-plane","private":true,"type":"module","scripts":{"test":"node --test tests.mjs"}}
+{"name":"bakai-control-plane","private":true,"type":"module","scripts":{"test":"node --test tests.mjs"},"devDependencies":{"wrangler":"4.147.0"}}

@@ -1,0 +1,7 @@
+{
+  "enabled": false,
+  "url": "https://bakai-control-plane.ACCOUNT.workers.dev",
+  "worker_id": "BAKAI-WORKER-01",
+  "token": "SET_SCOPED_WORKER_TOKEN_LOCALLY",
+  "poll_seconds": 15
+}

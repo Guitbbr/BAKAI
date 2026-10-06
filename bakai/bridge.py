@@ -27,15 +27,18 @@ class Bridge:
             from . import __version__
             import socket
             m=metrics(0.02)
-            hb={'worker_id':self.worker_id,'hostname':socket.gethostname(),'version':__version__,'status':'ONLINE','cpu':m['cpu_percent'],'cpu_scope':'host_total','ram':m['ram_percent'],'disk_free':m['disks'],'current_job':None}
+            hb={'worker_id':self.worker_id,'hostname':socket.gethostname(),'version':__version__,'capabilities':['DATA_CHECK','HEALTH_REPORT','BACKUP_VERIFY'],'status':'ONLINE','cpu':m['cpu_percent'],'cpu_scope':'host_total','ram':m['ram_percent'],'disk_free':m['disks'],'current_job':None}
             self.transport.call('/heartbeat',hb)
             claim=self.transport.call('/claim',{'worker_id':self.worker_id})
             if claim:
                 if not re.fullmatch('[a-f0-9]{32}',claim.get('id','')) or not re.fullmatch('[a-f0-9]{48}',claim.get('lease','')):raise ValueError('Invalid claim identity')
                 self.transport.call('/heartbeat',{**hb,'status':'BUSY','current_job':claim['id']})
+                from datetime import datetime,timezone
+                started_at=datetime.now(timezone.utc).isoformat();begin=time.monotonic()
                 try:result=self.execute(validate_job(claim['job']));error=False
                 except Exception as e:result={'error':type(e).__name__};error=True
                 if len(json.dumps(result))>250_000:result={'error':'Report exceeds bounded cloud result size'};error=True
+                result['_execution']={'started_at':started_at,'duration_ms':round((time.monotonic()-begin)*1000,3)}
                 result_payload={'ident':claim['id'],'worker':self.worker_id,'lease':claim['lease'],'result':result,'error':error}
                 file=self.outbox/(claim['id']+'.json');pending=file.with_suffix('.partial');pending.write_text(json.dumps(result_payload));pending.replace(file)
                 self.transport.call('/finish',result_payload);file.rename(file.with_suffix('.sent'))
@@ -64,5 +67,10 @@ def main():
     worker=os.environ.get('BAKAI_CLOUD_WORKER_ID','BAKAI-WORKER-01')
     if not worker or len(worker)>80:raise ValueError('Invalid worker identity')
     b=Bridge(t,DATA/'bridge-outbox',worker)
-    while True:time.sleep(b.step())
+    interval=int(os.environ.get('BAKAI_POLL_SECONDS','15'))
+    if not 10<=interval<=60:raise ValueError('Invalid polling interval')
+    from .core import heartbeat
+    while True:
+        delay=b.step();heartbeat('bridge',{'status':b.state,'worker_id':worker,'consecutive_failures':b.failures})
+        time.sleep(max(interval,delay))
 if __name__=='__main__':main()

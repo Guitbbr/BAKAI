@@ -12,15 +12,20 @@ def main():
     try:msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
     except OSError:return
     children={};attempts={'worker':[],'server':[]};last_backup=0;last_report=0;log=logger('watchdog')
+    from .cloud_config import bridge_environment
+    cloud_env=None;cloud_warning=[]
+    try:cloud_env=bridge_environment(ROOT/'config/cloud.local.json')
+    except (ValueError,KeyError,OSError):cloud_warning=['cloud configuration rejected'];log.warning('Cloud settings rejected; local services remain enabled')
+    if cloud_env:attempts['bridge']=[]
     try:
         while True:
-            degraded=[]
+            degraded=list(cloud_warning)
             for name in attempts:
                 child=children.get(name)
                 if child is None or child.poll() is not None:
                     attempts[name]=[t for t in attempts[name] if time.time()-t<600]
                     if len(attempts[name])>=3:degraded.append(name+' restart limit');continue
-                    children[name]=subprocess.Popen([sys.executable,'-m','bakai.'+name],cwd=ROOT,
+                    children[name]=subprocess.Popen([sys.executable,'-m','bakai.'+name],cwd=ROOT,env={**os.environ,**cloud_env} if name=='bridge' else None,
                         creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0),stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
                     attempts[name].append(time.time());log.info('Started %s',name)
             w=health('worker')

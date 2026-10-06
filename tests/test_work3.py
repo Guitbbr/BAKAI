@@ -41,7 +41,8 @@ class Work3Tests(unittest.TestCase):
   server=make_server(self.store,'dev-token',0);thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
   try:
    ident=self.store.enqueue(job());transport=HTTPTransport(f'http://127.0.0.1:{server.server_port}','dev-token',True)
-   b=Bridge(transport,Path(self.tmp.name)/'outbox','w');self.assertEqual(b.step(),5);self.assertEqual(self.store.jobs()[0]['status'],'SUCCEEDED');self.assertEqual(self.store.entities('Run')[0]['result']['finding_counts']['duplicate_unique'],1)
+   b=Bridge(transport,Path(self.tmp.name)/'outbox','w');self.assertEqual(b.step(),5);self.assertEqual(self.store.jobs()[0]['status'],'SUCCEEDED');report=self.store.entities('Run')[0]['result'];self.assertEqual(report['finding_counts']['duplicate_unique'],1)
+   self.assertGreaterEqual(report['_execution']['duration_ms'],0);self.assertIn('T',report['_execution']['started_at'])
   finally:server.shutdown();server.server_close();thread.join()
  def test_offline_reconnect_and_outbox(self):
   class Transport:

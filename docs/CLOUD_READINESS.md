@@ -6,3 +6,5 @@ Nenhum serviço criado, custo contratado ou deploy. Script deploy_cloud.ps1 falh
 Fontes oficiais consultadas: https://supabase.com/docs/guides/database/postgres/row-level-security e https://developers.cloudflare.com/workers/platform/limits/ .
 
 Work4: migration002 e consulta admin de pilotos (somente resumo) preparadas/testadas com mocks; nenhuma sincronização de dados reais ou SQL aplicada. Plano mínimo e aprovações em CLOUD_MINIMUM_RELEASE_PLAN.md.
+
+Work5 (06/10/2026): criação e publicação Free aprovadas nesta conversa; logins adiados explicitamente, PENDING USER. API admin agora cria somente DEMO predefinida; UI humanizada, sete áreas, configuração opcional do conector no watchdog e migration003 preparadas. 38 testes Python e 10JS; empacotamento Wrangler passou sem publicar. Layout390x844 conferido com fixture local, sem execução remota. Não há repo remoto, banco provisionado ou URL externa. Histórico destas notas é datado; WORK_5_REPORT.md é o estado incremental atual.
