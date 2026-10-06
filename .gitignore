@@ -24,6 +24,7 @@ node_modules/
 config/local.json
 config/cloud.local.json
 .wrangler/
+supabase/.temp/
 config/build.json
 *.sqlite
 *.sqlite-wal

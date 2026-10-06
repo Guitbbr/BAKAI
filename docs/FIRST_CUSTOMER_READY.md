@@ -3,11 +3,11 @@ Avaliação incremental em 06/10/2026. Preparação técnica não comprova pront
 
 | Critério | Estado | Evidência/pendência |
 |---|---|---|
-| Nuvem e login ADMIN reais | PENDING USER | Contas sem autenticação; sem URL publicada |
+| Nuvem e login ADMIN reais | PASS | Supabase real; painel workers.dev e login no navegador/API testados |
 | Worker local e recuperação após reboot | PASS | Verificação pós-reboot existente; status local ONLINE nesta etapa |
-| Heartbeat e job remoto reais | NOT RUN | Bridge DEV testada; integração com provedor pendente |
+| Heartbeat e job remoto reais | PASS | MiniPC ONLINE; HEALTH_REPORT e DATA_CHECK DEMO SUCCEEDED; offline/online e reenvio testados |
 | Backup/restauração local | PASS | Teste padrão e recuperação privada; resultado desta etapa no WORK_5_REPORT |
-| Exportação/restauração cloud | NOT RUN | Banco cloud ainda não existe |
+| Exportação/restauração cloud | NOT RUN | Migrations recuperam estrutura; backup integral de histórico/Auth ainda pendente |
 | Intake de piloto | PARTIAL | Roteiro pronto; WorkingSP PENDING REAL DATA |
 | Value Meter | PARTIAL | Testes DEMO; economia real não comprovada |
 | Regras de privacidade | PARTIAL | Exclusões/allowlist/revisão; finalidade e autorização reais pendentes |

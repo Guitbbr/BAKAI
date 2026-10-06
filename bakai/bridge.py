@@ -9,7 +9,7 @@ class HTTPTransport:
         if p.scheme!='https' and not (dev and p.scheme=='http' and p.hostname=='127.0.0.1'):raise ValueError('HTTPS required outside loopback DEV')
         self.url=url.rstrip('/');self.token=token
     def call(self,path,payload):
-        r=urllib.request.Request(self.url+path,json.dumps(payload).encode(),{'Content-Type':'application/json','Authorization':'Bearer '+self.token})
+        r=urllib.request.Request(self.url+path,json.dumps(payload).encode(),{'Content-Type':'application/json','Authorization':'Bearer '+self.token,'User-Agent':'BAKAI-Worker/5.1'})
         class NoRedirect(urllib.request.HTTPRedirectHandler):
             def redirect_request(self,*args,**kwargs):raise ValueError('Redirect rejected')
         with urllib.request.build_opener(NoRedirect).open(r,timeout=10) as response:

@@ -1,19 +1,15 @@
 # BAKAI — guia rápido
 
-**Como saber se funciona:** no MiniPC, abra http://127.0.0.1:8765/ e confira worker ONLINE. A conexão cloud será confirmada separadamente, após a publicação.
+**Abrir na internet:** https://bakai-control-plane.bakai-guitbbr.workers.dev/ . ADMIN: ecosdovento@proton.me. Senha somente no arquivo privado local C:\BAKAI\bakai\.secrets\admin-login.json. Guarde-a no seu gerenciador pessoal; nunca no chat. Cadastro público desativado.
 
-**Como iniciar/parar:** use scripts/start_bakai.cmd ou scripts/stop_bakai.cmd. Eles controlam somente esta instalação BAKAI.
+**Saber se funciona:** Overview deve mostrar BAKAI-WORKER-01 ONLINE e heartbeat recente. Workers mostra MINIPC e último contato. OFFLINE após 30 segundos sem contato; painel atualiza a cada 30 segundos.
 
-**Como consultar:** use scripts/status_bakai.cmd. Se aparecer OFFLINE, confira internet, login Windows e início da aplicação. A tarefa atual inicia depois do login.
+**Health check:** Jobs → DEMO: HEALTH_REPORT → aguarde SUCCEEDED → Runs. DEMO: DATA_CHECK usa somente CSV sintético. Duração é tempo de execução, separado da espera na fila.
 
-**Como abrir a cloud:** URL ainda PENDING DEPLOY. O login será ADMIN ONLY; nenhum cadastro de cliente está liberado. Não confunda localhost com acesso pelo celular fora do MiniPC.
+**Erros:** OFFLINE = falta de contato; FAILED = falha do job; erro de conexão/sessão = conferir internet ou entrar novamente. Recarregar pede login, preservando histórico. Não apague SQLite/outbox/backups.
 
-**Como ver o worker:** após publicação, abra Workers e procure BAKAI-WORKER-01, estado e último contato. Sem contato recente, a cloud mostra OFFLINE.
+**MiniPC:** scripts/start_bakai.cmd, stop_bakai.cmd e status_bakai.cmd controlam esta instalação. Tarefa Windows inicia depois do login; funcionamento antes do login não comprovado. Local: http://127.0.0.1:8765/ . Sem portas públicas no roteador.
 
-**Como rodar health check:** após publicação, em Jobs, clique DEMO: HEALTH_REPORT. Aguarde SUCCEEDED e consulte Runs. DATA_CHECK usa apenas a demonstração sintética preparada; WorkingSP continua PENDING REAL DATA.
+**Backup:** scripts/Backup-BAKAI.ps1 cria arquivo em D:\Servidor\Backups\BAKAI e verifica restauração temporária. Fonte/configuração segura/SQLite incluídos; secrets e arquivos privados brutos excluídos. Migrations recuperam estrutura cloud; recuperação completa do banco/Auth ainda exige operação própria. OneDrive de fonte não comprova upload remoto.
 
-**Como verificar backup:** execute scripts/Backup-BAKAI.ps1. Só considere PASS se a restauração temporária confirmar integridade e smoke test. Fonte no OneDrive não prova upload e não contém todos os arquivos privados.
-
-**Como identificar erro:** worker OFFLINE indica ausência de contato; FAILED indica falha do job; erro de nuvem/sessão exige conferir conexão ou novo login. Não apague banco, outbox ou backups. Consulte OPERATIONS_RUNBOOK.md.
-
-**Custo:** objetivo de novo custo recorrente R$0 em planos Free; limites e plano da conta precisam ser conferidos. Não aceitar upgrade, cartão, domínio ou add-on pago.
+**Custo/piloto:** meta adicional R$0/mês nas quotas Free; Supabase Free confirmado. Confira Workers Free no Cloudflare, pois Billing não estava acessível. Não aceite upgrade. WorkingSP PENDING REAL DATA; roteiro de cinco dados em working-sp/COLETA_CURTA.md.

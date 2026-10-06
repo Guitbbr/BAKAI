@@ -1,5 +1,5 @@
 # BAKAI — Free-tier MVP
-Fontes oficiais conferidas em 06/10/2026. Nenhum recurso cloud foi criado nesta etapa. R$0 é previsão condicionada aos planos Free e às quotas da conta; não é promessa de gratuidade permanente. MiniPC, energia e internet continuam tendo custos próprios.
+Fontes oficiais conferidas em 06/10/2026. Supabase BAKAI em São Paulo com plan=free confirmado pela API; painel/API Cloudflare publicados em workers.dev. Nenhum cartão, upgrade ou domínio contratado nesta missão. Cloudflare Billing retornou 403 e Entitlements vazio não comprova plano/custo; conferir Workers Free no painel (PENDING USER). R$0 é previsão condicionada a planos Free e quotas; não é promessa de gratuidade permanente. MiniPC, energia e internet têm custos próprios.
 
 | Serviço | Limite relevante | Alerta de planejamento |
 |---|---|---|

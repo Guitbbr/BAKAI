@@ -35,6 +35,7 @@
     "cloud/src/index.js",
     "cloud/tests.mjs",
     "cloud/wrangler.example.json",
+    "cloud/wrangler.json",
     "config/cloud.example.json",
     "config/example.json",
     "config/source-files.json",

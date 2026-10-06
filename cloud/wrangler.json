@@ -1,0 +1,13 @@
+{
+  "name": "bakai-control-plane",
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-05",
+  "workers_dev": true,
+  "account_id": "b4620e3b710fc934230b3d24cc6095af",
+  "vars": {
+    "SUPABASE_URL": "https://jjjfwdtkpkqjfmexhkbx.supabase.co",
+    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_EOBVCyDIu6KnnCUKpdRymw_faqrItx-",
+    "ADMIN_USER_ID": "de665222-ab54-4786-9d93-5dc7323e8387",
+    "WORKER_ID": "BAKAI-WORKER-01"
+  }
+}

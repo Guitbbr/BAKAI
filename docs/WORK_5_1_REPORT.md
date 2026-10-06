@@ -1,30 +1,42 @@
-# BAKAI Work 5.1 — GitHub concluído; cloud em implantação
-Atualização incremental de 06/10/2026. Missão PARTIAL; go-live ainda não realizado.
+# BAKAI Work 5.1 — publicação real e execução remota
 
-GITHUB: PASS — confirmado na etapa anterior; não repetido nesta retomada. Guitbbr/BAKAI PRIVATE, main enviado, clone isolado e 38 testes Python PASS. Evidência: data/work51-github-recovery.json. Nenhum OAuth token no projeto.
-CLOUDFLARE AUTH: PASS — Wrangler confirmou OAuth e conta disponível. Credencial fica no armazenamento da ferramenta fora do repositório. Workers account-settings acessível via API.
-SUPABASE: organização BAKAI Free existente; projeto NOT CREATED. CLI oficial 2.119.0 instalada como ferramenta de desenvolvimento, telemetria desativada. Login oficial iniciado; falta código de verificação humano. Não pedir password/PAT no chat. A primeira execução detectou modo agente JSON não interativo; corrigida com flags oficiais --output-format text --agent no, sem alterar produto.
-BROWSER_AUTOMATION: UNAVAILABLE na conexão Edge anterior. Não bloqueia CLI/APIs. Nenhuma tentativa Computer Use nesta retomada.
-PUBLIC URL: NONE. Ainda não existe subdomínio workers.dev configurado para esta conta, segundo consulta 404. Nenhum painel falso publicado para simular go-live.
-ADMIN LOGIN: NOT RUN em provider real.
-MOBILE: PARTIAL — teste local anterior 390x844; celular acessando cloud NOT RUN.
-BAKAI-WORKER-01: funcional localmente; conector cloud ainda desativado.
-HEARTBEAT: LOCAL PASS; CLOUD NOT RUN.
-REMOTE HEALTH: NOT RUN.
-REMOTE DATA CHECK: NOT RUN.
-OFFLINE TEST: NOT RUN com cloud real.
-BACKUP: última versão anterior preservada. Referência da nova versão deste relatório em data/work51-final-backup.json após validação.
-RESTORE: PASS anterior, 126 arquivos/SQLite íntegro/cinco jobs/smoke test. Nova versão documental será validada em pasta temporária.
-CURRENT COST: nenhum novo plano, cartão, upgrade ou domínio contratado. Previsão de custo adicional R$0 condicionada a Free/quota. A API Billing Cloudflare retornou 403; isso não confirma plano Free nem cobrança. Antes de uma ação que possa gerar custo, verificar plano e não aceitar upgrade.
-WORKINGSP: PENDING REAL DATA; receita real R$0 e zero clientes pagantes.
-PENDING USER: finalizar o login oficial Supabase e copiar apenas o código curto de verificação para preenchimento da ferramenta. Cloudflare já autenticado; não pedir essa autorização novamente.
-WHAT IS FULLY OPERATIONAL: worker/watchdog/API/dashboard local, backup/restauração local, GitHub privado com recuperação testada; autenticação Cloudflare da ferramenta.
-WHAT IS STILL LOCAL-ONLY: SQLite operacional, dados/evidências de piloto, execução e observação dos jobs. Cloud state/login/heartbeat/resultados ainda não comprovados.
-WHAT WOULD BREAK IF MINIPC DIED: processamento local e acesso aos arquivos privados/runtime presentes no MiniPC. GitHub recupera fonte; não recupera uploads/segredos. Backup D: precisa sobreviver fisicamente; cópia OneDrive de fonte não equivale a recuperação privada completa. Banco cloud ainda não existe.
-NEXT BUSINESS BOTTLENECK: rotina/amostra/regras/tempo/autorização reais de WorkingSP, após go-live.
-NEXT TECHNICAL BOTTLENECK: concluir CLI Supabase, verificar organização Free e projeto único, criar/aplicar migrations com acesso oficial; configurar secrets Cloudflare, publicar e conectar MiniPC outbound. Confirmar autenticação pelas ferramentas e registrar cada teste real.
-NEXT REQUIRED USER ACTION: confirmação/código de verificação do login CLI Supabase. Nenhum password/API token deve ser enviado no chat.
-GIT HEAD: baseline desta retomada 38c776f; hash final em config/build.json local. Relatório não contém seu próprio hash de commit.
+Relatório incremental de 06/10/2026. Integração técnica comprovada; WorkingSP PENDING REAL DATA. GitHub concluído anteriormente foi preservado, sem repetir login/criação/clone.
 
-Segurança: .gitignore conferido nesta retomada; .env/.env.*/secrets/tokens/SQLite/uploads/dados de piloto/logs/arquivos de backup e configuração cloud privada continuam excluídos. Não há upload WorkingSP ou migração de dados reais nesta etapa.
-Operação: BAKAI_QUICKSTART.md preparado, identificando explicitamente o que ainda depende de deploy. Migrations e bundle existentes serão reutilizados; não houve nova feature local.
+| Verificação | Estado | Evidência desta retomada |
+|---|---|---|
+| CLOUDFLARE AUTH | PASS | Wrangler OAuth e publicação confirmados |
+| SUPABASE | PASS | Um projeto BAKAI, jjjfwdtkpkqjfmexhkbx, sa-east-1, ACTIVE_HEALTHY; organização fpmdzqhlsdtdxevijkuf com plan=free confirmado pela API |
+| MIGRATIONS | PASS | 001/002/003 aplicadas; três entradas no histórico; dez tabelas com RLS |
+| PUBLIC URL | PASS | https://bakai-control-plane.bakai-guitbbr.workers.dev/ |
+| ADMIN LOGIN | PASS | API e navegador; único ADMIN; cadastro público desativado |
+| MOBILE | PASS em simulação | Site real 390×844; telas principais sem overflow horizontal. Aparelho físico do usuário não testado |
+| BAKAI-WORKER-01 / HEARTBEAT | PASS | MINIPC real, ONLINE após restauração; versão 0.3.0; métricas e last_seen; HTTPS outbound |
+| REMOTE HEALTH | PASS | 49b10e3145814ac1a9f9b4f1f8dd02e3; SUCCEEDED; execução 21,179 ms |
+| REMOTE DATA CHECK | PASS | e0e415f6f43d4669b3a9b130a72a7d3b; SUCCEEDED; 67,782 ms; CSV sintético de duas linhas |
+| OFFLINE TEST | PASS | Conector suspenso; API exibiu OFFLINE; restauração exibiu ONLINE; histórico permaneceu |
+| RETRY | PASS | Falha injetada antes do primeiro finish; outbox persistiu no disco; reenvio ao provedor concluiu SUCCEEDED com uma run |
+| HISTORY PERSISTENCE | PASS | Três execuções preservadas após reinício do conector e novo login |
+| BACKUP / RESTORE | PASS local | Backup final em data/work51-final-backup.json; hash, manifesto, SQLite e smoke test conferidos |
+| GITHUB | PASS | Guitbbr/BAKAI PRIVATE; atualização após auditoria; hash final em config/build.json |
+| WORKINGSP | PENDING REAL DATA | Nenhuma rotina, tempo, regra, amostra ou autorização inventados |
+
+Alterações desta retomada: Supabase real criado e migrations registradas; ADMIN criado, signup desativado; painel/API publicados; secrets no Cloudflare; MiniPC conectado pelo watchdog existente. Nenhuma porta do roteador aberta, SQLite não exposto. Configuração pública de deploy contém URL, chave publishable e identificadores; service role/token do worker privados.
+
+O teste real revelou Cloudflare 1010 para o User-Agent Python genérico; transporte agora identifica BAKAI-Worker/5.1. Overview exibe worker/estado/heartbeat; Jobs identifica DEMO e timestamps/duração. A CLI db query travou em Initialising login role; tentativas encerradas e migrations aplicadas pela Management API oficial usando exclusivamente a autenticação autorizada. A conexão Edge antiga permanece indisponível; navegador integrado validou a publicação.
+
+Validação: 38 testes Python e dez testes do backend/painel PASS, mais provas reais acima. Evidências privadas: data/work51-cloud-real.json, work51-offline-retry.json, work51-supabase-schema.json e work51-mobile-layout.json. Não contêm passwords ou tokens de sessão.
+
+CURRENT COST: estimativa adicional R$0/mês dentro das quotas Free, excluindo equipamento/energia/internet. Supabase Free confirmado por API. Nenhum cartão/domínio/upgrade/assinatura paga solicitado. Cloudflare Billing retornou 403; plano Workers e fatura não comprovados pela autorização atual. Entitlements vazio também não prova custo zero. Conferência de Workers Free no painel: PENDING USER. Limites em COST_GUARD.md.
+
+PENDING USER: abrir no próprio celular; obter senha ADMIN pelo arquivo local privado .secrets/admin-login.json e guardá-la em gerenciador pessoal; conferir Workers Free no Cloudflare. Não enviar senha ao chat. Revisão automática bloqueou preparação de atalho que copiaria senha; ação não executada.
+
+WHAT IS FULLY OPERATIONAL: painel HTTPS/login ADMIN/banco de controle, jobs DEMO, heartbeat real, execução outbound, resultado/histórico remoto, supervisão local e backup/restauração local.
+
+WHAT IS STILL LOCAL-ONLY: SQLite operacional, arquivos privados, runtime Python e execução física. D: é backup local. Teste de backup restaura fonte/configuração segura e SQLite; não é recuperação integral do Postgres cloud ou usuários Auth. Migrations restauram estrutura, não histórico. Exportação periódica/restauração integral cloud permanece pendência antes de operação comercial.
+
+WHAT WOULD BREAK IF MINIPC DIED: execução de novos jobs/heartbeat/acesso a arquivos privados e runtime. Painel e registros já gravados no Supabase permanecem; worker ficará OFFLINE. Reposição exige máquina/runtime/configuração privada/token. GitHub recupera fonte, não segredos. D: deve sobreviver fisicamente; upload OneDrive de fonte não comprovado.
+
+NEXT BUSINESS BOTTLENECK: cinco dados reais WorkingSP em working-sp/COLETA_CURTA.md. Receita R$0; clientes pagantes zero; três DEMOs não comprovam benefício comercial.
+NEXT REQUIRED USER ACTION: abrir no celular e testar seu próprio ADMIN. Nenhum OAuth pendente para a integração.
+GIT HEAD: baseline 45446f8; hash final em config/build.json e histórico Git; relatório não contém seu próprio hash.
+STOP RULE: integração demonstrada; nenhuma feature adicional para preencher tempo. Pendências de aparelho físico/cobrança/acesso pessoal/backup integral cloud explícitas; prontidão comercial PARTIAL.
