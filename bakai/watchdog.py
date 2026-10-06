@@ -11,7 +11,7 @@ def main():
     lock=open(DATA/'supervisor.lock','a+b');lock.write(b'0');lock.flush();lock.seek(0)
     try:msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
     except OSError:return
-    children={};attempts={'worker':[],'server':[]};last_backup=0;last_report=0;log=logger('watchdog')
+    children={};attempts={'worker':[],'server':[]};last_backup=0;last_cloud_check=0;last_report=0;log=logger('watchdog')
     from .cloud_config import bridge_environment
     cloud_env=None;cloud_warning=[]
     try:cloud_env=bridge_environment(ROOT/'config/cloud.local.json')
@@ -57,6 +57,16 @@ def main():
             failure=health('backup_error')
             if failure and failure.get('active'):degraded.append('last backup validation failed')
             if not backup or (datetime.now(timezone.utc)-datetime.fromisoformat(backup['timestamp'])).total_seconds()>90000:degraded.append('backup stale')
+            if time.time()-last_cloud_check>3600:
+                last_cloud_check=time.time()
+                try:
+                    from .cloud_backup import load_config,backup_due,run_backup
+                    if load_config() and backup_due(health('cloud_backup')):
+                        run_backup();log.info('Cloud backup and isolated restore validated')
+                except Exception as e:
+                    log.error('Cloud backup failed: %s',type(e).__name__)
+            from .cloud_backup import public_status
+            if public_status()['status']!='OK':degraded.append('cloud backup '+public_status()['status'].lower())
             heartbeat('watchdog',{'status':'DEGRADED' if degraded else 'ONLINE','warnings':degraded,'pid':os.getpid(),'children':{n:p.pid for n,p in children.items()}})
             if time.time()-last_report>86400:
                 from .host import status

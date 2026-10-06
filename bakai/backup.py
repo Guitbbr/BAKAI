@@ -18,7 +18,10 @@ def source_files():
         candidate=(ROOT/p)
         if candidate.is_file() and not candidate.is_symlink() and candidate.resolve().is_relative_to(ROOT.resolve()):yield p,candidate
 def create_backup(destination=None):
+    if destination is None and (ROOT/'config/local.json').exists():
+        destination=json.loads((ROOT/'config/local.json').read_text(encoding='utf-8-sig')).get('backup_destination')
     dest=Path(destination) if destination else DEST
+    if not dest.is_absolute():raise ValueError('Absolute backup destination required')
     dest.mkdir(parents=True,exist_ok=True)
     name='BAKAI_backup_'+datetime.now().strftime('%Y-%m-%d_%H%M%S_%f')+'.zip'
     with tempfile.TemporaryDirectory(prefix='bakai-backup-') as temp:

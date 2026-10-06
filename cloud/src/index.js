@@ -2,6 +2,11 @@ import {adminHTML} from "./admin.js";
 // Deployment candidate; a passing local test is not a provider go-live.
 const demoCSV='nome,valor\nAna,10\nBruno,20\n';
 class ProviderError extends Error{}
+export function backupStatus(backup,now=Date.now()){
+ if(!backup||!backup.last_success_at)return {...backup,status:backup?.last_attempt_status==='FAILED'?'FAILED':'STALE'};
+ const timestamp=Date.parse(backup.last_success_at),age=(now-timestamp)/1000;
+ return {...backup,age_seconds:Number.isFinite(age)?Math.max(0,age):null,status:backup.last_attempt_status==='FAILED'?'FAILED':Number.isFinite(age)&&age>=-300&&age<129600?'OK':'STALE'};
+}
 async function db(env,path,body,method='POST'){let r;try{r=await fetch(env.SUPABASE_URL+'/rest/v1/'+path,{method,signal:AbortSignal.timeout(10000),headers:{apikey:env.SUPABASE_SERVICE_KEY,Authorization:'Bearer '+env.SUPABASE_SERVICE_KEY,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates'},body:body===undefined?undefined:JSON.stringify(body)})}catch{throw new ProviderError()};if(!r.ok)throw new ProviderError();const t=await r.text();return t?JSON.parse(t):null}
 export default {async fetch(request,env){
  const reply=(x,status=200)=>new Response(JSON.stringify(x),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});
@@ -33,7 +38,7 @@ export default {async fetch(request,env){
    }
    if(request.method!=='GET')return reply({error:'Method not allowed'},405);
    const [workers,jobs,clients,runs,automations,metrics,projects,pilots]=await Promise.all(['bakai_workers?select=*','bakai_jobs?select=id,status,type,demo,created_at,claimed_at,started_at,completed_at,duration_ms&order=created_at.desc&limit=100','bakai_clients?select=*','bakai_runs?select=id,status,result,finished_at&order=finished_at.desc&limit=100','bakai_automations?select=id,name,template','bakai_metrics?select=job_id,payload&limit=100','bakai_projects?select=id,name,client_id','bakai_pilots?select=id,process_name,status,demo,summary,updated_at&limit=100'].map(p=>db(env,p,undefined,'GET')));
-   return reply({workers:workers.map(w=>({...w,status:Date.now()-Date.parse(w.last_seen)>30000?'OFFLINE':w.payload.status})),jobs,clients,runs,automations,metrics,projects,pilots,business:{revenue_brl:0,paying_customers:0,mrr_brl:0,note:"No commercial ledger configured"}});
+   return reply({active_worker_id:env.WORKER_ID,workers:workers.map(w=>({...w,status:Date.now()-Date.parse(w.last_seen)>30000?'OFFLINE':w.payload.status,cloud_backup:backupStatus(w.payload.cloud_backup)})),jobs,clients,runs,automations,metrics,projects,pilots,business:{revenue_brl:0,paying_customers:0,mrr_brl:0,note:"No commercial ledger configured"}});
   }
   return reply({error:'Not found'},404);
  }catch(e){return reply({error:e instanceof ProviderError?'Cloud unavailable; retry later':'Request rejected'},e instanceof ProviderError?503:400)}

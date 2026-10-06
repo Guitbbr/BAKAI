@@ -9,7 +9,7 @@ Fontes oficiais conferidas em 06/10/2026. Supabase BAKAI em São Paulo com plan=
 
 Esses alertas são regras operacionais documentadas, não medições automáticas já integradas. Verificar uso nos painéis dos provedores; quotas podem ser compartilhadas com outros projetos. A medição real de CPU do Worker continua pendente do deploy.
 
-Supabase Free pode pausar após uma semana de inatividade e não inclui backups automáticos de banco. Exportação e restauração cloud são requisitos próprios antes de operação comercial. Não substituir essa proteção pela existência de migrations: elas recuperam estrutura, não histórico.
+Supabase Free pode pausar após uma semana de inatividade e não inclui backups automáticos de banco. Work 6 implementa exportação diária da aplicação e teste de restauração isolada via API oficial, enquanto o MiniPC/credencial estiverem disponíveis. Auth e arquivos continuam separados; sincronização off-site não comprovada. Não substituir essa proteção apenas por migrations: elas recuperam estrutura, não histórico.
 
 Polling configurado para 15 segundos: heartbeat + claim dão aproximadamente 11.520 chamadas/dia por worker ocioso, antes de jobs, painel e tráfego externo. O painel aberto a cada 30 segundos acrescenta aproximadamente 2.880 chamadas/dia; o backend faz várias consultas ao Supabase por atualização. Isso é estimativa de tráfego, não medição de conta nem garantia de quota. Evitar polling de um segundo, duplicação de conectores e jobs contínuos de demonstração.
 

@@ -28,6 +28,8 @@ class Bridge:
             import socket
             m=metrics(0.02)
             hb={'worker_id':self.worker_id,'hostname':socket.gethostname(),'version':__version__,'capabilities':['DATA_CHECK','HEALTH_REPORT','BACKUP_VERIFY'],'status':'ONLINE','cpu':m['cpu_percent'],'cpu_scope':'host_total','ram':m['ram_percent'],'disk_free':m['disks'],'current_job':None}
+            from .cloud_backup import public_status
+            hb['cloud_backup']=public_status()
             self.transport.call('/heartbeat',hb)
             claim=self.transport.call('/claim',{'worker_id':self.worker_id})
             if claim:
@@ -53,7 +55,7 @@ class Bridge:
             p=job['payload'];return inspect_template(base64.b64decode(p['content'],validate=True),p.get('template',{}))
         if job['type']=='HEALTH_REPORT':
             from .host import metrics
-            return metrics(0.02)
+            return {**metrics(0.02),'worker_id':self.worker_id}
         if job['type']=='BACKUP_VERIFY':
             from .backup import verify_restore
             from .core import health

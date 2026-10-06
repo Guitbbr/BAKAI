@@ -1,15 +1,8 @@
-# BAKAI — guia rápido
+# BAKAI — operação em uma página
 
-**Abrir na internet:** https://bakai-control-plane.bakai-guitbbr.workers.dev/ . ADMIN: ecosdovento@proton.me. Senha somente no arquivo privado local C:\BAKAI\bakai\.secrets\admin-login.json. Guarde-a no seu gerenciador pessoal; nunca no chat. Cadastro público desativado.
-
-**Saber se funciona:** Overview deve mostrar BAKAI-WORKER-01 ONLINE e heartbeat recente. Workers mostra MINIPC e último contato. OFFLINE após 30 segundos sem contato; painel atualiza a cada 30 segundos.
-
-**Health check:** Jobs → DEMO: HEALTH_REPORT → aguarde SUCCEEDED → Runs. DEMO: DATA_CHECK usa somente CSV sintético. Duração é tempo de execução, separado da espera na fila.
-
-**Erros:** OFFLINE = falta de contato; FAILED = falha do job; erro de conexão/sessão = conferir internet ou entrar novamente. Recarregar pede login, preservando histórico. Não apague SQLite/outbox/backups.
-
-**MiniPC:** scripts/start_bakai.cmd, stop_bakai.cmd e status_bakai.cmd controlam esta instalação. Tarefa Windows inicia depois do login; funcionamento antes do login não comprovado. Local: http://127.0.0.1:8765/ . Sem portas públicas no roteador.
-
-**Backup:** scripts/Backup-BAKAI.ps1 cria arquivo em D:\Servidor\Backups\BAKAI e verifica restauração temporária. Fonte/configuração segura/SQLite incluídos; secrets e arquivos privados brutos excluídos. Migrations recuperam estrutura cloud; recuperação completa do banco/Auth ainda exige operação própria. OneDrive de fonte não comprova upload remoto.
-
-**Custo/piloto:** meta adicional R$0/mês nas quotas Free; Supabase Free confirmado. Confira Workers Free no Cloudflare, pois Billing não estava acessível. Não aceite upgrade. WorkingSP PENDING REAL DATA; roteiro de cinco dados em working-sp/COLETA_CURTA.md.
+1. **Abrir a cloud:** https://bakai-control-plane.bakai-guitbbr.workers.dev/ . Entre com seu ADMIN pessoal; cadastro público desativado. Credencial no seu gerenciador pessoal, nunca no chat.
+2. **Ver se o MiniPC funciona:** Overview → worker ONLINE e heartbeat recente. Workers mostra hostname MINIPC. Atualização a cada 30 segundos; sem contato por 30 segundos, aparece OFFLINE.
+3. **Rodar Health Check:** Jobs → DEMO: HEALTH_REPORT → aguarde SUCCEEDED → Runs para ver resultado. DATA_CHECK disponível no painel ainda usa apenas CSV sintético.
+4. **Conferir jobs:** QUEUED = aguardando; RUNNING = executando; SUCCEEDED = concluído; FAILED = revisar falha. Veja horário e resultado em Runs. DEMO não comprova valor comercial.
+5. **Conferir backup:** Overview/System → CLOUD BACKUP OK, último sucesso e contagens. STALE = ausente/36 horas ou mais; FAILED = última tentativa falhou. No MiniPC, scripts/Backup-Cloud.ps1 cria versão e testa restauração isolada. ZIP aprovado tem .sha256 e .verified.json em D:\Servidor\Backups\BAKAI\cloud. Cópia OneDrive local não comprova upload remoto. Senhas e arquivos privados são tratados separadamente.
+6. **Se o worker ficar OFFLINE:** conferir energia, internet e login Windows; usar scripts/status_bakai.cmd e start_bakai.cmd. A tarefa inicia após login, não antes. Se não voltar, preservar banco/outbox/backups e consultar NEW_WORKER_RECOVERY.md. Não abrir porta no roteador nem apagar históricos.

@@ -1,9 +1,28 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import worker from './src/index.js';
+import worker,{backupStatus} from './src/index.js';
 import {adminHTML} from './src/admin.js';
 import vm from 'node:vm';
 const env={SUPABASE_URL:'https://dev.supabase.co',SUPABASE_SERVICE_KEY:'fake-server-secret',SUPABASE_PUBLISHABLE_KEY:'fake-public',ADMIN_USER_ID:'admin',WORKER_TOKEN:'fake-worker',WORKER_ID:'w'};
+
+test('backup becomes stale without a worker and failure preserves previous success',()=>{
+ const now=Date.parse('2026-10-06T12:00:00Z'),last_success_at='2026-10-06T11:00:00Z';
+ assert.equal(backupStatus({last_success_at,last_attempt_status:'PASS'},now).status,'OK');
+ assert.equal(backupStatus({last_success_at,last_attempt_status:'PASS'},now+36*3600000).status,'STALE');
+ assert.equal(backupStatus({last_success_at,last_attempt_status:'FAILED'},now).status,'FAILED');
+ assert.equal(backupStatus({last_success_at:'invalid'},now).status,'STALE');
+ assert.equal(backupStatus(null,now).status,'STALE');
+});
+
+test('replacement identity accepted and retired worker rejected',async()=>{
+ const original=globalThis.fetch;globalThis.fetch=async()=>new Response('');
+ const replacement={...env,WORKER_ID:'BAKAI-WORKER-02',WORKER_TOKEN:'replacement-test-token'};
+ const heartbeat=id=>new Request('https://dev/heartbeat',{method:'POST',headers:{Authorization:'Bearer replacement-test-token'},body:JSON.stringify({worker_id:id,status:'ONLINE'})});
+ try{
+  assert.equal((await worker.fetch(heartbeat('BAKAI-WORKER-02'),replacement)).status,200);
+  assert.equal((await worker.fetch(heartbeat('BAKAI-WORKER-01'),replacement)).status,400);
+ }finally{globalThis.fetch=original}
+});
 test('browser program parses and renders untrusted values as text',()=>{
  const script=adminHTML.match(/<script>([\s\S]*?)<\/script>/)[1];
  assert.doesNotThrow(()=>new vm.Script(script));assert(!script.includes('innerHTML'));

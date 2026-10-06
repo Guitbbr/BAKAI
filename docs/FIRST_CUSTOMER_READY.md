@@ -7,7 +7,7 @@ Avaliação incremental em 06/10/2026. Preparação técnica não comprova pront
 | Worker local e recuperação após reboot | PASS | Verificação pós-reboot existente; status local ONLINE nesta etapa |
 | Heartbeat e job remoto reais | PASS | MiniPC ONLINE; HEALTH_REPORT e DATA_CHECK DEMO SUCCEEDED; offline/online e reenvio testados |
 | Backup/restauração local | PASS | Teste padrão e recuperação privada; resultado desta etapa no WORK_5_REPORT |
-| Exportação/restauração cloud | NOT RUN | Migrations recuperam estrutura; backup integral de histórico/Auth ainda pendente |
+| Exportação/restauração cloud | PASS aplicação / PARTIAL integral | Work 6: dez tabelas restauradas em schema isolado; Auth/passwords/arquivos separados; off-site remoto não comprovado |
 | Intake de piloto | PARTIAL | Roteiro pronto; WorkingSP PENDING REAL DATA |
 | Value Meter | PARTIAL | Testes DEMO; economia real não comprovada |
 | Regras de privacidade | PARTIAL | Exclusões/allowlist/revisão; finalidade e autorização reais pendentes |
