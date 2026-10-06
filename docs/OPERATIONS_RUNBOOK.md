@@ -1,5 +1,5 @@
 # BAKAI — operação prática
-Atualizado em 06/10/2026. O sistema local funciona; a nuvem ainda não foi publicada. Aprovação dos três serviços recebida; logins adiados por Guilherme.
+Atualizado em 06/10/2026. O sistema local funciona; a nuvem ainda não foi publicada. Aprovação dos três serviços recebida; contas acessadas no navegador, organização Supabase BAKAI Free criada e autorização final CLI GitHub pendente.
 
 ## Se o dashboard local não abrir
 Abra `http://127.0.0.1:8765/` no MiniPC. Execute `scripts/status_bakai.cmd`. Se estiver OFFLINE, execute `scripts/start_bakai.cmd` e consulte o status novamente. Evite iniciar outros processos Python manualmente. Se continuar falhando, preserve `data/logs` e o último backup; não apague o SQLite.
