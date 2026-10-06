@@ -6,3 +6,7 @@ WorkingSP: PENDING REAL DATA. Roteiro mínimo em working-sp/PILOT_NEXT_STEP.md. 
 Recovery bundle privado somente D:/Servidor/Backups/BAKAI, inclui fonte/Git/dados/config/runtime; não OneDrive/GitHub. Evidência em data/controlled-reboot-backup.json. Relatório pós-reboot em data/REBOOT_RESULT.md; consultar após login. Intervenções futuras agrupadas, no máximo cinco por feedback.
 
 Usuário escolheu adiar GitHub e seguir reboot; fluxo CLI interrompido sem envio. Teste pré-reboot detectou comparação UTC/local incorreta, corrigida e revalidada para não aceitar PASS antes de reiniciar.
+
+## Resultado confirmado após login
+Reboot real PASS. Boot Windows mudou para2026-10-05T10:07:27.5Z; resultado automático registrado2026-10-05T21:44:08.6055051Z após login. Todos os checks passaram, histórico e SQLite íntegros; 11 arquivos privados de entrada/resultado conferidos por SHA256 sem alterações. Verificador22,28s desde sua partida no login, sem alegar latência exata do Windows. API e watchdog novamente conferidos nesta sessão. GitHub adiado pelo usuário; piloto PENDING REAL DATA.
+Tarefa temporária BAKAI-Reboot-Verify desativada após PASS, preservada para inspeção/futuro teste. Tarefa operacional BAKAI-Worker-01 continua ativa. Evidências privadas em data/reboot-result.json e data/reboot-post-verification.json.
