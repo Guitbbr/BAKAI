@@ -1,23 +1,46 @@
 export const adminHTML=`<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BAKAI Admin</title>
+
 <style>*{box-sizing:border-box}body{font:16px system-ui;margin:0;background:#101820;color:#eef5f4}main{max-width:1000px;margin:auto;padding:20px}nav,.actions{display:flex;flex-wrap:wrap;gap:8px}button,input{font:inherit;padding:12px;min-height:44px;border-radius:7px}button{cursor:pointer}input{display:block;width:100%;margin:8px 0 16px}form{max-width:400px}section,article{border:1px solid #45666c;padding:16px;margin-top:16px;border-radius:8px;overflow-wrap:anywhere}dl{display:grid;grid-template-columns:minmax(100px,1fr) 2fr;gap:8px}dt,dd{margin:0}dd{white-space:pre-wrap}[hidden]{display:none!important}</style>
+
 <main><h1>BAKAI</h1><p>Painel administrativo · acesso individual</p><form id="login"><label>E-mail<input id="email" type="email" required autocomplete="username"></label><label>Senha<input id="password" type="password" required autocomplete="current-password"></label><button>Entrar</button></form><p id="notice" role="status">Entre para consultar a nuvem.</p><nav id="nav" hidden></nav><section id="panel" hidden><h2 id="title">Overview</h2><div id="actions" class="actions"></div><div id="output"></div></section><button id="logout" hidden>Sair</button></main>
+
 <script>
+
 let token=null,snapshot=null,selected='Overview';const $=id=>document.getElementById(id);
+
 const labels={id:'Identificador',status:'Estado',type:'Trabalho',created_at:'Criado',finished_at:'Concluído',result:'Resultado',summary:'Resumo',cpu_percent:'CPU (%)',ram_percent:'Memória (%)',rows:'Linhas',issues:'Problemas encontrados'};
+
 function value(v){if(v==null)return 'Não informado';if(typeof v==='boolean')return v?'Sim':'Não';if(Array.isArray(v))return v.length?v.map(value).join(' · '):'Nenhum';if(typeof v==='object')return Object.entries(v).map(([k,x])=>(labels[k]||k)+': '+value(x)).join('\\n');return String(v)}
+
 function note(t){const p=document.createElement('p');p.textContent=t;$('output').append(p)}
+
 function card(title,fields){const a=document.createElement('article'),h=document.createElement('h3');h.textContent=title;a.append(h);const dl=document.createElement('dl');for(const[k,v]of Object.entries(fields)){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=labels[k]||k;dd.textContent=value(v);dl.append(dt,dd)}a.append(dl);$('output').append(a)}
+
 async function create(type,b){b.disabled=true;try{const r=await fetch('/api/admin/jobs',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({type})});if(!r.ok)throw Error('Não foi possível criar a demonstração');$('notice').textContent='DEMO criada. Aguarde o worker executar.';await refresh()}catch(e){$('notice').textContent=e.message}finally{b.disabled=false}}
+
 function show(name){selected=name;$('title').textContent=name;$('output').replaceChildren();$('actions').replaceChildren();if(!snapshot)return;
-if(name==='Overview'){card('Estado da BAKAI',{'Nuvem':'Conectada','Workers online':snapshot.workers.filter(w=>w.status!=='OFFLINE').length,'Worker':snapshot.workers[0]?.worker_id||'Nenhum','Estado do worker':snapshot.workers[0]?.status||'N�o conectado','�ltimo heartbeat':snapshot.workers[0]?.last_seen||'Ainda n�o recebido','Último trabalho':snapshot.jobs[0]?.status||'Nenhum','Execuções com sucesso':snapshot.runs.filter(r=>r.status==='SUCCEEDED').length,'Falhas':snapshot.runs.filter(r=>r.status==='FAILED').length,'Receita real':'R$ 0','WorkingSP':'PENDING REAL DATA'});note('Contagens das últimas 100 execuções. DEMO não comprova economia ou receita real.');}
+
+if(name==='Overview'){card('Estado da BAKAI',{'Nuvem':'Conectada','Workers online':snapshot.workers.filter(w=>w.status!=='OFFLINE').length,'Worker':snapshot.workers[0]?.worker_id||'Nenhum','Estado do worker':snapshot.workers[0]?.status||'Não conectado','Último heartbeat':snapshot.workers[0]?.last_seen||'Ainda não recebido','Último trabalho':snapshot.jobs[0]?.status||'Nenhum','Execuções com sucesso':snapshot.runs.filter(r=>r.status==='SUCCEEDED').length,'Falhas':snapshot.runs.filter(r=>r.status==='FAILED').length,'Receita real':'R$ 0','WorkingSP':'PENDING REAL DATA'});note('Contagens das últimas 100 execuções. DEMO não comprova economia ou receita real.');}
+
 if(name==='Workers'){for(const w of snapshot.workers)card(w.worker_id,{'Estado':w.status,'Último contato':w.last_seen,'Computador':w.payload?.hostname,'Versão':w.payload?.version,'Capacidades':w.payload?.capabilities||'Ainda não informadas'});if(!snapshot.workers.length)note('Nenhum worker conectado.');}
-if(name==='Jobs'){note('Somente demonstrações predefinidas. Nenhum arquivo real é enviado.');for(const t of ['HEALTH_REPORT','DATA_CHECK','BACKUP_VERIFY']){const b=document.createElement('button');b.textContent='DEMO: '+t;b.onclick=()=>create(t,b);$('actions').append(b)}for(const j of snapshot.jobs)card(j.type,{id:j.id,status:j.status,created_at:j.created_at,'DEMO':j.demo,'In�cio':j.started_at,'Conclus�o':j.completed_at,'Dura��o (ms)':j.duration_ms});if(!snapshot.jobs.length)note('Nenhum trabalho criado.');}
+
+if(name==='Jobs'){note('Somente demonstrações predefinidas. Nenhum arquivo real é enviado.');for(const t of ['HEALTH_REPORT','DATA_CHECK','BACKUP_VERIFY']){const b=document.createElement('button');b.textContent='DEMO: '+t;b.onclick=()=>create(t,b);$('actions').append(b)}for(const j of snapshot.jobs)card(j.type,{id:j.id,status:j.status,created_at:j.created_at,'DEMO':j.demo,'Início':j.started_at,'Conclusão':j.completed_at,'Duração (ms)':j.duration_ms});if(!snapshot.jobs.length)note('Nenhum trabalho criado.');}
+
 if(name==='Runs'){for(const r of snapshot.runs)card('Execução',{id:r.id,status:r.status,finished_at:r.finished_at,result:r.result});if(!snapshot.runs.length)note('Nenhuma execução concluída.');}
+
 if(name==='Pilots'){note('WorkingSP: PENDING REAL DATA. Nenhuma amostra real é sincronizada automaticamente.');for(const p of snapshot.pilots)card(p.process_name,{'Estado':p.status,'DEMO':p.demo,summary:p.summary});}
+
 if(name==='Metrics'){note('Economia real ainda não comprovada. DEMO é um teste técnico.');for(const m of snapshot.metrics)card('Métrica',{id:m.job_id,summary:m.payload});if(!snapshot.metrics.length)note('Nenhuma métrica comercial registrada. Consulte os resultados em Runs.');}
+
 if(name==='System'){card('Operação',{'Conexão':'Worker inicia HTTPS; sem portas públicas no MiniPC','Contato':'OFFLINE após 30 segundos sem heartbeat','Histórico':'Persistente na nuvem; sair do painel não apaga jobs','Backup cloud':'Restauração no provedor precisa ser validada','Custo':'Free-tier MVP; confira plano e limites na conta'});note('Se a nuvem falhar, os serviços locais continuam. O painel informa erro de conexão.');}}
+
 for(const name of ['Overview','Workers','Jobs','Runs','Pilots','Metrics','System']){const b=document.createElement('button');b.textContent=name;b.onclick=()=>show(name);$('nav').append(b)}
+
 async function refresh(){const r=await fetch('/api/admin',{headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error('Nuvem indisponível ou sessão expirada; tente entrar novamente');snapshot=await r.json();show(selected)}
+
 $('login').onsubmit=async e=>{e.preventDefault();try{const config=await(await fetch('/api/config')).json();const r=await fetch(config.url+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:config.key,'Content-Type':'application/json'},body:JSON.stringify({email:$('email').value,password:$('password').value})});$('password').value='';if(!r.ok)throw Error('Login recusado');token=(await r.json()).access_token;await refresh();$('login').hidden=true;$('nav').hidden=false;$('panel').hidden=false;$('logout').hidden=false;$('notice').textContent='Conectado. Sessão em memória; entre novamente após recarregar ou expirar.'}catch(e){token=null;$('password').value='';$('notice').textContent=e.message}};
+
 $('logout').onclick=()=>{token=null;snapshot=null;$('login').hidden=false;$('nav').hidden=true;$('panel').hidden=true;$('logout').hidden=true;$('output').replaceChildren();$('notice').textContent='Sessão encerrada neste painel.'};setInterval(()=>{if(token)refresh().catch(e=>$('notice').textContent=e.message)},30000);
+
 </script></html>`;
+
