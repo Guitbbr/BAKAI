@@ -6,7 +6,7 @@
 |---|---|---|
 | SCHEMA | Recoverable | Migrations 001/002/003, tipos/colunas, relações, funções e RLS; aplicação testada em schema isolado |
 | APPLICATION DATA | Recoverable até o último backup validado disponível | clients, projects, automations, jobs, runs, workers, approvals, metrics, pilots e vínculo ADMIN; contagens e hashes conferidos |
-| AUTH USERS | Recuperação parcial, separada | O ADMIN pode ser recriado e o vínculo UUID remapeado. Senha, sessões, MFA e hashes Auth não são exportados nem restaurados automaticamente |
+| AUTH USERS | Not recoverable from this backup | O ADMIN pode ser recriado e o vínculo UUID remapeado separadamente. Senha, sessões, MFA e hashes Auth não são exportados nem restaurados automaticamente |
 | SECRETS | Separately managed | CLI no cofre Windows, secrets de servidor no Cloudflare, token scoped no arquivo privado. Após desastre, autenticar novamente/rotacionar; nenhum segredo no ZIP |
 | FILES | Não cobertos pelo backup cloud | Storage tinha zero objetos no baseline. Arquivos privados locais/originais de WorkingSP precisam de backup autorizado próprio; registros de referência não recuperam o arquivo |
 
@@ -30,7 +30,7 @@ Estado divulgado no heartbeat e painel ADMIN: OK = último backup validado há m
 
 Pasta OneDrive já configurada: BAKAI_BACKUP/cloud. Enquanto só houver DEMOs, nenhum cliente/projeto/automação/piloto/métrica comercial/aprovação e nenhum objeto Storage, pode ser copiado ZIP DEMO_only, sem leases/secrets/arquivos privados. Com dados reais, o código copia apenas migrations/configuração segura/docs em source_only; exportação privada off-site depende de política autorizada. Não inferir segurança apenas pelo nome de um arquivo.
 
-Cópia local validada por checksum/CRC não confirma upload ao OneDrive. cloud_upload_verified permanece false até conferência no serviço por Guilherme. Se MiniPC e D: forem perdidos juntos e a cópia não tiver sincronizado, o histórico exportado pode ser perdido. RPO esperado do backup diário: até 24 horas enquanto a rotina estiver saudável; não é garantia durante falhas. RTO ainda não medido em máquina/projeto novos.
+Cópia local validada por checksum/CRC não confirma upload ao OneDrive. cloud_upload_verified permanece false até conferência no serviço por Guilherme. Se MiniPC e D: forem perdidos juntos e a cópia não tiver sincronizado, o histórico exportado pode ser perdido. O watchdog verifica de hora em hora a idade mínima de 24 horas, portanto o intervalo saudável pode chegar a aproximadamente 25 horas. Esse é o RPO operacional esperado, sem garantia durante falhas. RTO ainda não medido em máquina/projeto novos.
 
 ## Verificar ou executar manualmente
 

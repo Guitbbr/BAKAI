@@ -42,7 +42,7 @@ Credencial ADMIN confirmada fora do Git e fonte; ACL limitada; comparação sele
 
 45 testes Python e 12 JavaScript PASS. Integrações reais: exportação/restore, SQL de recuperação isolado, cloud durante perda de processos, reentrada ONLINE e HEALTH_REPORT. Evidências privadas em data/work6-baseline.json, work6-cloud-backup.json, work6-prepared-recovery-test.json, work6-minipc-loss.json e work6-final-health.json. Screenshots atuais do dashboard ficam em data/, não no Git.
 
-Migrations recuperam estrutura e dados da aplicação até o último backup disponível. Auth/arquivos/segredos têm recuperação separada; não declarar backup completo de todo Supabase. RPO esperado até 24 horas enquanto rotina estiver saudável; RTO em máquina/projeto novos ainda não medido. A aplicação usa um ADMIN e um worker; alterações desse modelo exigem revisão do método.
+Migrations junto aos registros exportados recuperam estrutura e dados da aplicação até o último backup disponível. Auth/arquivos/segredos têm recuperação separada; não declarar backup completo de todo Supabase. Com idade mínima de 24 horas e conferência horária, o intervalo saudável pode chegar a aproximadamente 25 horas; falhas podem ampliá-lo. RTO em máquina/projeto novos ainda não medido. A aplicação usa um ADMIN e um worker; alterações desse modelo exigem revisão do método.
 
 ## Negócio e veto VESPER
 
