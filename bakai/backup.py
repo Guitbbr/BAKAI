@@ -11,7 +11,7 @@ def source_files():
     for name in names:
         p=Path(name)
         # Allowlisted source/documentation only; never include working tree private extras.
-        if p.suffix.lower() not in ('.py','.js','.mjs','.md','.html','.ps1','.cmd','.json','.toml','.csv','.sql','.txt','.yml','.yaml') and name!='.gitignore' and p.name!='.env.example':continue
+        if p.suffix.lower() not in ('.py','.js','.mjs','.md','.html','.css','.svg','.webmanifest','.ps1','.cmd','.json','.toml','.csv','.sql','.txt','.yml','.yaml') and name!='.gitignore' and p.name!='.env.example':continue
         if any(v.lower() in ('data','logs','node_modules','.git','.secrets','venv','cache') for v in p.parts):continue
         if name in ('config/local.json','config/build.json'):continue
         if p.name!='.env.example' and any(v in name.lower() for v in ('.env','credential','token','password','secret')):continue

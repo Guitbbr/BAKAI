@@ -208,3 +208,5 @@ Celular físico e upload OneDrive aguardam confirmação. Supabase Free confirma
 
 **WORKINGSP REAL PILOT.** Precisamos: rotina, arquivo anonimizado, autorização, tempo manual MEASURED/ESTIMATED e regras.
 [Mensagem curta](../working-sp/MENSAGEM_COLETA.md). Sem os cinco dados, aguardar responsável ou confirmar [segundo laboratório](SECOND_PILOT_CANDIDATE.md); não inventar case, ROI ou cliente.
+
+Extensão local Supreme 1.1: [manual do Mobile privado e IA](BAKAI_SUPREME_1_1.md). Career Engine continua local, separado dos dados cloud. Celular físico e instalação PWA ainda exigem validação no aparelho; desktop responsivo não comprova esse teste.

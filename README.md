@@ -14,3 +14,5 @@ Painel cloud e MiniPC worker para executar e acompanhar automações. Workspace:
 Recuperação: [cloud](docs/CLOUD_RECOVERY.md), [novo worker](docs/NEW_WORKER_RECOVERY.md). Atalhos operacionais organizados na pasta BAKAI da Área de Trabalho deste MiniPC.
 
 Career Engine V1 local: [manual e limites](docs/CAREER_ENGINE.md). CVs e fila são privados; abertos pelos atalhos da Área de Trabalho. Nenhuma candidatura automática.
+
+Supreme 1.1: [Mobile privado, IA local e handshake](docs/BAKAI_SUPREME_1_1.md). Não expor painel local antigo; acesso mobile somente pela tailnet autorizada.
