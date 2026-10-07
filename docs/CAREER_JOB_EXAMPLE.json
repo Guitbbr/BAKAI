@@ -1,0 +1,15 @@
+{
+  "company": "PREENCHER empresa real",
+  "title": "PREENCHER cargo exato",
+  "country": "BR",
+  "location": "São Paulo",
+  "work_mode": "UNKNOWN",
+  "source": "PREENCHER origem oficial",
+  "official_url": "https://example.com/jobs/substituir",
+  "requirements": [],
+  "requirements_complete": false,
+  "seniority": "UNKNOWN",
+  "language": "UNKNOWN",
+  "notes": "Modelo de entrada. Substitua tudo por fatos da vaga antes de importar.",
+  "demo": true
+}

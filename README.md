@@ -12,3 +12,5 @@ Painel cloud e MiniPC worker para executar e acompanhar automações. Workspace:
 - [Commercial Pilot — proposta inicial](docs/FIRST_COMMERCIAL_PROPOSAL.md) · [coleta WorkingSP](working-sp/MENSAGEM_COLETA.md)
 
 Recuperação: [cloud](docs/CLOUD_RECOVERY.md), [novo worker](docs/NEW_WORKER_RECOVERY.md). Atalhos operacionais organizados na pasta BAKAI da Área de Trabalho deste MiniPC.
+
+Career Engine V1 local: [manual e limites](docs/CAREER_ENGINE.md). CVs e fila são privados; abertos pelos atalhos da Área de Trabalho. Nenhuma candidatura automática.
