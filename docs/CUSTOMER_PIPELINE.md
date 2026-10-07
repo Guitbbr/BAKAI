@@ -1,6 +1,6 @@
 # Pipeline comercial mínimo — sem CRM novo
-Estados: LEAD → DISCOVERY → PILOT → PROPOSAL → WON ou LOST. WON significa proposta aceita; receita só quando pagamento recebido. Contatos, evidência e valores reais ficam em registro privado data/pilots/, não neste modelo versionado.
-Campos: ID, empresa, rotina candidata, origem autorizada, estado, responsável, próxima ação/data, evidência, proposta, valor recebido/data e motivo de perda. Não ativar nova tabela/UI antes do primeiro caso WorkingSP; no momento apenas candidato DISCOVERY, sem contrato.
+Estados: LEAD → CONTACTED → DISCOVERY → PILOT → PROPOSAL → WON ou LOST. WON significa proposta aceita; receita só quando pagamento recebido. Contatos, evidência e valores reais ficam em registro privado data/pilots/, não neste modelo versionado.
+Campos: ID, empresa, rotina candidata, origem autorizada, estado, responsável, próxima ação/data, evidência, proposta, valor recebido/data e motivo de perda. Não ativar nova tabela/UI. WorkingSP está WAITING FOR HUMAN: candidato de laboratório, sem evidência nova de discovery comercial, contato, proposta enviada ou contrato. Nenhum lead externo confirmado. Rascunho de proposta não cria automaticamente um registro PROPOSAL.
 
 ## Método para dez prospects depois do WorkingSP
 Escolha empresas conhecidas pelo Guilherme ou indicadas com permissão; nenhum contato automático. Dez vagas de pesquisa, sem inventar nomes:1coworking,2serviços administrativos,3distribuidora,4varejo com exportações,5prestador de manutenção,6pequena agência,7empresa de logística,8gestão de imóveis,9escola de cursos livres,10empresa de serviços B2B. São segmentos hipotéticos, não leads qualificados.
