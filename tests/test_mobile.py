@@ -6,7 +6,7 @@ from pathlib import Path
 from urllib.request import Request,urlopen
 from urllib.error import HTTPError
 from bakai.career import CareerEngine,checksum
-from bakai.mobile import MobileStore,make_server
+from bakai.mobile import MobileStore,make_server,seed_demo
 
 def fixture(root):
     e=CareerEngine(root/'fixture.sqlite',root/'career')
@@ -75,5 +75,9 @@ class MobileTests(unittest.TestCase):
     def test_fixture_isolated(self):
         other,_=fixture(self.root/'other');self.s.capture('private synthetic note')
         self.assertEqual(other.snapshot()['inbox'],[])
+    def test_clean_recovery_demo_reproducible(self):
+        e=seed_demo(CareerEngine(self.root/'clean.sqlite',self.root/'clean'))
+        self.assertFalse(e.profile()['reviewed']);self.assertTrue(e.jobs()[0]['demo'])
+        seed_demo(e);self.assertEqual(len(e.jobs()),1)
 
 if __name__=='__main__':unittest.main()

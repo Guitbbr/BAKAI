@@ -12,6 +12,22 @@ from . import core
 
 ROOT = core.ROOT / 'apps/mobile'
 
+def seed_demo(engine):
+    """Recreate synthetic data after recovery; never touch the production engine."""
+    try:engine.profile()
+    except ValueError:
+        engine.save_profile({'name':'FICTIONAL DEMO ONLY','headline':{'pt':'Operações fictícias','en':'Fictional operations'},
+            'summary':{'pt':'Dados sintéticos, nenhum envio real','en':'Synthetic data, no real submission'},
+            'skills':[{'name':'Excel','level':'intermediate','evidence':'KNOWN','source':'synthetic fixture'}],
+            'experiences':[],'education':[],'projects':[],'languages':[]},'Synthetic fixture; not real user approval')
+    if not engine.jobs():
+        j=engine.add_job({'company':'FICTIONAL DEMO','title':'Operations Analyst Jr','country':'BR','location':'Test location',
+            'source':'TEST_FIXTURE','official_url':'https://example.com/jobs/mobile-demo','requirements':['Excel','SQL'],
+            'requirements_complete':True,'seniority':'JUNIOR','work_mode':'HYBRID','demo':True})
+        engine.verify(j['id'],'VERIFIED_OPEN',j['official_url'],'Synthetic fixture, not internet verification','test_fixture')
+        engine.enqueue(j['id'],'APPLY_FIRST')
+    return engine
+
 class MobileStore:
     def __init__(self, engine):
         self.engine = engine
@@ -153,7 +169,7 @@ def make_server(stores, port=8792, dns='', login=''):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--port',type=int,default=8792);a=p.parse_args()
-    real=MobileStore(CareerEngine());demo=MobileStore(CareerEngine(core.DATA/'career/mobile-demo.sqlite',core.DATA/'career/mobile-demo'))
+    real=MobileStore(CareerEngine());demo=MobileStore(seed_demo(CareerEngine(core.DATA/'career/mobile-demo.sqlite',core.DATA/'career/mobile-demo')))
     config=core.DATA/'mobile/access.json'
     with real.engine.db() as d:
         saved=d.execute("SELECT payload FROM mobile_settings WHERE name='access'").fetchone()
