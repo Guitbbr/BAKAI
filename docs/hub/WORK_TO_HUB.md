@@ -1,9 +1,8 @@
-STATE: Execution Loop PASS; missão global PARTIAL pelo boot pendente.
-WHAT_CHANGED: fabric_jobs + capabilities + executors + proof Mobile; watchdog inclui Mobile/scheduler; instalador startup.
-EVIDENCE: docs/BAKAI_SUPREME_2_1_REPORT.md; tests/test_fabric.py; data/mobile/SUPREME_2_1_VERIFICATION.json.
-DECISIONS: credencial admin existente reutilizada; nenhuma senha redefinida; LIFE não sincronizado.
-FAILURES: cadastro público recusou signup_disabled, depois acesso existente foi localizado e validado; Windows PowerShell Restricted corrigido usando runtime 7 já existente.
-BLOCKERS: administrador/boot real; pesquisa runtime e Heavy não configurados.
-PENDING_USER: admin installer, Poco físico, MFA BAKAI/segundo email.
-NEXT_OPTIONS: boot; Poco; segurança de login.
-QUESTION_FOR_HUB: boot primeiro e depois uma tarefa útil?
+STATE: Reboot real e retorno automatico PASS; antes-login PARTIAL.
+WHAT_CHANGED: permissao batch apenas para conta de execucao; AtStartup instalado; validador PowerShell 7 testado no Agendador.
+EVIDENCE: 14 checks PASS; docs/BAKAI_SUPREME_2_1_REPORT.md; data/reboot-result.json; data/boot/service-observation.json.
+DECISIONS: sem auto-login; sem SYSTEM para worker; sem senha exportada; rclone preexistente preservado.
+FAILURES: primeiro validador terminou por timeout; migrado para PowerShell 7 e executado com codigo 0.
+BLOCKERS: login ocorreu antes do inicio observado da tarefa; teste temporal antes-login nao comprovado.
+PENDING_USER: Poco fisico; MFA BAKAI; coleta de dados WorkingSP.
+NEXT_OPTIONS: uma tarefa util no Poco; segurança de login; em futuro reboot combinado medir antes-login.

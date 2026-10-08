@@ -8,3 +8,4 @@
 - URLs de arquivos no registry são referências textuais; não oferecem leitura arbitrária.
 
 Supreme 2.1: executar intents fixos no Worker existente; não confundir DONE técnico com verdade de IA. Startup exige prova desassistida; preservar AtLogon se S4U falhar. Desktop aponta para senha local, sem senha em OneDrive/Git. Segundo e-mail e MFA não são automaticamente herdados do Proton.
+2026-10-08: reboot e recuperacao automatica PASS; antes-login PARTIAL por correlacao temporal. Nenhum reboot adicional iniciado. Validador PowerShell 7 testado pelo Agendador com retorno 0. rclone local preexistente preservado.

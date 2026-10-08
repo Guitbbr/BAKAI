@@ -1,6 +1,6 @@
 # BAKAI Supreme 2.1 — relatório incremental
 Data: 2026-10-08. Sem reconstrução do core.
-STATE: Execution Loop PASS; AtStartup instalado e probe desassistido PASS; missão global PARTIAL aguardando reboot real.
+STATE: Execution Loop PASS; AtStartup instalado; reboot real e retorno automatico PASS. Comprovacao temporal antes do login PARTIAL.
 
 ## PRIVATE LIFE
 PASS: Mobile localhost 8792, HTTPS privado Tailscale; nenhum arquivo pessoal, SQLite, Ollama, shell ou API Worker publicado. Dados/request/result LIFE permanecem locais.
@@ -21,10 +21,10 @@ TAILNET_TRANSPORT PASS: poco-x6-pro-5g respondeu pong, 202 ms, IP diagnóstico 1
 PASS: BAKAI-WORKER-01 consome fabric_jobs no mesmo SQLite e executa o loop novo. Capabilities publicadas em registro local; heartbeat outbound preserva tipos cloud fixos e anuncia metadados da fabric. Credencial cloud Home separada já existente; nenhum token Heavy compartilhado.
 
 ## AUTO START
-INSTALLED: tarefa principal BAKAI-Worker-01 Running, gatilho AtStartup com atraso 30s, LogonType Password, RunLevel Limited, sem auto-login. Instalacao confirmada pelo recibo e pela tarefa real em 2026-10-08. Probe desassistido PASS: SQLite, HTTPS cloud, bridge e credencial de backup; codigo 0. SeBatchLogonRight adicionado somente ao SID da conta de execucao apos diagnostico 4625/0xC000015B. Senha entregue ao Agendador Windows, sem exportacao pelo BAKAI. Reboot real e correlacao antes do login ainda PENDING.
+INSTALLED: tarefa principal BAKAI-Worker-01 Running, gatilho AtStartup com atraso 30s, LogonType Password, RunLevel Limited, sem auto-login. Instalacao confirmada pelo recibo e pela tarefa real em 2026-10-08. Probe desassistido PASS: SQLite, HTTPS cloud, bridge e credencial de backup; codigo 0. SeBatchLogonRight adicionado somente ao SID da conta de execucao apos diagnostico 4625/0xC000015B. Senha entregue ao Agendador Windows, sem exportacao pelo BAKAI. Reboot real e retorno automatico PASS; correlacao antes do login PARTIAL.
 
 ## POWER RECOVERY
-PENDING físico/BIOS: docs/POWER_RECOVERY.md. BIOS AMI JTKT001 identificado; S3/hibernação disponíveis. WakeOnMagicPacket/Pattern habilitados no driver Wi-Fi não comprovam partida após perda de energia/S5. AC Restore/RTC não confirmados nem alterados. Reboot para provar antes-login adiado enquanto startup não estiver validado. Observação automática de componentes/session/uptime preparada, sem falso PASS de boot manual.
+PENDING físico/BIOS: docs/POWER_RECOVERY.md. BIOS AMI JTKT001 identificado; S3/hibernação disponíveis. WakeOnMagicPacket/Pattern habilitados no driver Wi-Fi não comprovam partida após perda de energia/S5. AC Restore/RTC não confirmados nem alterados. Reboot real concluido com recuperacao automatica PASS; prova anterior ao login continua PARTIAL. Observação automática de componentes/session/uptime preparada, sem falso PASS de boot manual.
 
 ## CLOUD WORKER
 REAL: Cloudflare API/coordenação/control plane e Supabase persistente independem do processo MiniPC. Não implementamos um consumidor genérico cloud para notas LIFE nem scheduler cloud novo. LIGHTWEIGHT API atual segue funcionando. Teste de indisponibilidade controlada dos processos locais: cloud HTTP 200, zero processos BAKAI locais. Não equivale a corte físico de energia ou SLA de uptime 24/7.
@@ -71,15 +71,15 @@ A primeira senha proposta na pasta OneDrive foi substituída antes de ativação
 CristãoCoringa automation, LMS, migração Liberty Eye, portal cliente, billing, Android nativo, Hermes, swarm, shell livre, grandes modelos, novos serviços pesados, compra de domínio e manutenção coding autônoma.
 
 ## NEXT THREE OPTIONS
-1. Provar reboot com AtStartup instalado, sem iniciar BAKAI manualmente.
+1. Em um futuro reboot combinado, aguardar na tela de login para medir o funcionamento anterior ao login.
 2. Validar pedido/Proof no Poco.
 3. Configurar MFA próprio do BAKAI e política de segundo e-mail, sem afetar a conta existente.
 
 ## ASTER_HANDSHAKE
-STATE: Execution Loop PASS; boot antes-login PARTIAL.
+STATE: Execution Loop e recuperacao apos reboot PASS; prova antes-login PARTIAL.
 DECISION: Home Worker atual executa intents seguros; LIFE privado e Studio cloud separados.
 EVIDENCE: job + screenshot + 112 testes Python + 12 cloud + prova de failover.
-BLOCKER: reboot real e correlacao antes do login; live research e Heavy nao configurados.
+BLOCKER: correlacao antes do login; live research e Heavy nao configurados.
 QUESTION_FOR_HUB: validar boot primeiro e depois uma tarefa útil no Poco?
 
 ## Evidence files
@@ -88,6 +88,17 @@ QUESTION_FOR_HUB: validar boot primeiro e depois uma tarefa útil no Poco?
 - data/mobile/SUPREME_2_1_VERIFICATION.json (backup/restore final)
 - data/boot/probe.json, eventual install-receipt.json e service-observation.json
 - tests/test_fabric.py e testes de segurança Mobile/core/cloud preservados.
+
+## Reboot real — resultado incremental de 2026-10-08
+PASS: Windows reiniciou as 01:24:38 America/Sao_Paulo. Tarefa principal iniciou automaticamente as 01:25:20, Password/Limited/AtStartup; watchdog e filhos em sessao de servico, sem partida manual. Worker, watchdog, bridge, scheduler, API, dashboard, Mobile, SQLite, historico, runtime independente, arquivos privados e backup_config passaram nos 14 checks; errors=[]. HTTPS privado respondeu 200.
+
+PARTIAL antes-login: login interativo ocorreu as 01:25:01, antes do inicio observado da tarefa (01:25:20) e da observacao session 0 (01:26:22). Este reboot prova AtStartup e recuperacao automatica, mas nao prova operacao anterior ao login. Nao equivale a teste de perda fisica de energia/BIOS. Sem novo reboot automatico nesta rodada.
+
+Confiabilidade do validador: primeira tentativa automatica terminou por limite de tempo (0x41306); verificacao posterior passou. Tarefa BAKAI-Reboot-Verify atualizada para PowerShell 7 e testada pelo proprio Agendador: LastTaskResult=0, 14 checks PASS. Nenhuma nova senha solicitada.
+
+Janela observada: rclone WebDAV preexistente, loopback 127.0.0.1:8790, separado do BAKAI. Sem mudanca de credenciais, exposicao ou configuracao desse servico; minimizar a janela preserva a execucao.
+
+Preservacao: commit 059331e enviado ao GitHub PRIVATE; backup 192 arquivos/5 jobs e prova fabric verificados; 161 arquivos em recovery privado local com ACL usuario/SYSTEM; 57 arquivos privados/configs conferidos por hash apos reboot. Credencial do Agendador nao exportada. Evidencias privadas: data/reboot-result.json e data/boot/service-observation.json.
 
 ### Atualizacao de diagnostico do instalador
 Registro S4U da tarefa de teste retornou E_ACCESSDENIED (0x80070005) na janela do usuario. Tarefa principal confirmada Running/Interactive; nao foi substituida. Instalador agora resolve a conta Windows completa e grava install-failure.json em caso de recusa. Sintaxe PowerShell PASS; nova execucao administrativa PENDING USER. Nenhuma permissao global alterada; reboot permanece pendente ate validacao real.

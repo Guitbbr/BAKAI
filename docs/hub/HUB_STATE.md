@@ -1,5 +1,5 @@
-STATE: Supreme 2.1 Execution Loop PASS; AtStartup instalado; probe PASS; reboot real PENDING.
-REAL: Home Worker executa intents seguros; Proof local; cloud independente dos processos locais.
-PRIVATE: LIFE tailnet-only; senha local privada e login cloud existente validado.
-PENDING: boot real, Poco físico, MFA BAKAI, Heavy, live research, WorkingSP.
+STATE: Supreme 2.1 Execution Loop PASS; reboot e recuperacao automatica PASS; prova temporal antes-login PARTIAL.
+REAL: Home Worker iniciou por AtStartup com Password/Limited; 14 checks apos reboot PASS.
+PRIVATE: LIFE tailnet-only; senha local privada; 57 arquivos privados/configs preservados por hash.
+PENDING: prova antes-login/energia fisica, Poco fisico, MFA BAKAI, Heavy, live research, WorkingSP.
 FOCUS: Core + Career + Mobile; sem novo universo.
