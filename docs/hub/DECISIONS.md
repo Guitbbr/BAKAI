@@ -6,3 +6,5 @@
 - Inbox approve = ACKNOWLEDGED; não concede poderes a shell, publicação ou pagamento.
 - Cloud futura não tem credenciais, fallback ou envio automático de notas.
 - URLs de arquivos no registry são referências textuais; não oferecem leitura arbitrária.
+
+Supreme 2.1: executar intents fixos no Worker existente; não confundir DONE técnico com verdade de IA. Startup exige prova desassistida; preservar AtLogon se S4U falhar. Desktop aponta para senha local, sem senha em OneDrive/Git. Segundo e-mail e MFA não são automaticamente herdados do Proton.

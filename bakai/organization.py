@@ -36,9 +36,19 @@ class Organization:
                            autonomy_level=level,data_location=location,agent_policy='SUPREME_2_V1: action-specific gates; no external executor',
                            last_activity=None,next_action=next_action,agent='BAKAI ORCHESTRATOR',notes='Registered, not rebuilt')
                 d.execute('INSERT OR IGNORE INTO org_modules VALUES(?,?)',(ident,packed(value)))
+            for row in d.execute('SELECT id,payload FROM org_modules').fetchall():
+                value=json.loads(row['payload'])
+                for k,v in {'owner_id':'BAKAI_OWNER','client_id':None,'permissions':['OWNER_ONLY'],
+                            'retention':'LOCAL_KEEP_UNTIL_OWNER_REVIEW'}.items():value.setdefault(k,v)
+                d.execute('UPDATE org_modules SET payload=? WHERE id=?',(packed(value),row['id']))
+            columns={r['name'] for r in d.execute('PRAGMA table_info(org_inbox)')}
+            for name,default in [('owner_id','BAKAI_OWNER'),('permissions','OWNER_ONLY'),
+                                 ('data_location','LOCAL_SQLITE'),('retention','LOCAL_KEEP_UNTIL_OWNER_REVIEW')]:
+                if name not in columns:d.execute('ALTER TABLE org_inbox ADD COLUMN '+name+" TEXT NOT NULL DEFAULT '"+default+"'")
+            if 'client_id' not in columns:d.execute('ALTER TABLE org_inbox ADD COLUMN client_id TEXT')
             # Preserve old captures without interpreting their contents as instructions.
             if d.execute("SELECT 1 FROM sqlite_master WHERE name='mobile_inbox'").fetchone():
-                d.execute("INSERT OR IGNORE INTO org_inbox SELECT id,'gui-os','LIFE','REVIEW','OPEN',content,created_at FROM mobile_inbox")
+                d.execute("INSERT OR IGNORE INTO org_inbox(id,module,domain,kind,status,content,created_at) SELECT id,'gui-os','LIFE','REVIEW','OPEN',content,created_at FROM mobile_inbox")
     def event(self,d,kind,payload):
         d.execute('INSERT INTO org_events VALUES(?,?,?,?)',(uuid.uuid4().hex,kind,stamp(),packed(payload)))
     def mode(self):
@@ -76,7 +86,7 @@ class Organization:
         if not isinstance(content,str) or not content.strip() or len(content)>4000:raise ValueError('Bounded text required')
         ident=uuid.uuid4().hex
         with self.engine.db() as d:
-            d.execute('INSERT INTO org_inbox VALUES(?,?,?,?,?,?,?)',(ident,module,m['domain'],kind,'OPEN',content.strip(),stamp()))
+            d.execute('INSERT INTO org_inbox(id,module,domain,kind,status,content,created_at) VALUES(?,?,?,?,?,?,?)',(ident,module,m['domain'],kind,'OPEN',content.strip(),stamp()))
             m['last_activity']=stamp()
             d.execute('UPDATE org_modules SET payload=? WHERE id=?',(packed(m),module))
             self.event(d,'INBOX_CAPTURED',{'id':ident,'module':module,'kind':kind})

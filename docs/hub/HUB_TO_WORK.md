@@ -1,7 +1,6 @@
-# HUB → WORK
-MISSION: executar BAKAI Supreme 2.0 sem reconstruir o core.
-CONTEXT: LIFE e STUDIO compartilham infraestrutura, com registros separados por domínio.
-PRIORITIES: confiabilidade; controle mobile; evidência útil e comercial.
-DO_NOT_DO: instalar agentes/modelos; publicar conteúdo; enviar candidaturas; movimentar dinheiro; editar credenciais; criar enxame.
-SUCCESS_CRITERIA: registry + matriz + inbox + provider + Mobile + protocolos + testes + recuperação.
-QUESTIONS: qual única tarefa real deve entrar primeiro na inbox?
+MISSION: Supreme 2.1 Secure Hybrid Execution Fabric.
+CONTEXT: evoluir 2.0 de registry/inbox para execução verificada.
+PRIORITIES: execution loop; private/public boundary; before-login readiness; evidence.
+DO_NOT_DO: shell livre, public LIFE, portal cliente, big LLM, compras, credential reset, auto-login.
+SUCCESS_CRITERIA: safe job DONE com proof; boot instalado e comprovado; Heavy preparado; cloud independente.
+QUESTIONS: nenhuma intervenção trivial; ações humanas obrigatórias agrupadas.

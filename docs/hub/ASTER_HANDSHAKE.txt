@@ -1,5 +1,5 @@
-STATE: Supreme 2.0 incremental; Core preservado.
-DECISION: LIFE/STUDIO + um Orchestrator; sem novos servidores/modelos.
-EVIDENCE: registry 10; inbox; testes e backup no relatório.
-BLOCKER: Poco e WorkingSP PENDING USER/REAL DATA.
-QUESTION_FOR_HUB: qual única tarefa real entra primeiro?
+STATE: Execution Loop PASS; boot antes-login PARTIAL.
+DECISION: Home executa intents seguros; LIFE privado, Studio cloud.
+EVIDENCE: job + Proof + testes + backup no relatório 2.1.
+BLOCKER: admin/boot; Poco físico; live research/Heavy pendentes.
+QUESTION_FOR_HUB: validar boot antes de ampliar tarefas?

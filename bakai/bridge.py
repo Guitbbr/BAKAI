@@ -28,6 +28,10 @@ class Bridge:
             import socket
             m=metrics(0.02)
             hb={'worker_id':self.worker_id,'hostname':socket.gethostname(),'version':__version__,'capabilities':['DATA_CHECK','HEALTH_REPORT','BACKUP_VERIFY'],'status':'ONLINE','cpu':m['cpu_percent'],'cpu_scope':'host_total','ram':m['ram_percent'],'disk_free':m['disks'],'current_job':None}
+            hb['worker_type']='HOME_WORKER';hb['domain']=['STUDIO_DEMO']
+            # These describe local fabric only; cloud claim still accepts the original fixed types.
+            from .fabric import HOME_CAPS
+            hb['local_fabric_capabilities']=HOME_CAPS
             from .cloud_backup import public_status
             hb['cloud_backup']=public_status()
             self.transport.call('/heartbeat',hb)

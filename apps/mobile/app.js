@@ -16,7 +16,7 @@ function render(){
  ['APPROVE','REJECT','LATER'].forEach(choice=>{const b=text('button',choice==='APPROVE'?'APPROVE · preparar PT-BR':choice);if(choice==='APPROVE'&&(!j.eligible||state.paused)){b.disabled=true;b.dataset.ineligible='true'}b.onclick=()=>action('/api/decision',{id:j.id,action:choice,snapshot:j.snapshot,language:'PT_BR'});a.append(b)});if(!j.eligible)a.append(text('p','Não elegível para preparação: confirmar abertura e fila no Career Engine.'));$('jobs').append(a)});
  $('decisions').replaceChildren(text('p',state.profile_reviewed?'Perfil revisado.':'Revisão do perfil ainda pendente; não foi aprovada automaticamente.'),...state.decisions.map(d=>text('p',d.action+' · '+d.result+' · '+new Date(d.at).toLocaleString())));
  $('notes').replaceChildren(...state.organization.inbox.map(n=>text('p',n.content)));$('events').replaceChildren(...[...state.organization.events,...state.events].map(e=>text('p',e.kind+' · '+e.created_at)));
- renderOrganization();
+ renderOrganization();renderExecutions();
  $('proofs').replaceChildren(...state.proofs.map(p=>text('p',p.what+' · '+p.evidence+' · publicação: '+p.can_be_public)));
 }
 $('refresh').onclick=refresh;$('demo').onclick=()=>{demo=!demo;$('demo').textContent=demo?'Voltar aos dados reais':'Usar demonstração fictícia';$('cv').hidden=true;$('cv').textContent='';refresh()};
@@ -48,3 +48,13 @@ refresh();
 
 $('askstatus').onclick=()=>{if(state)$('airesult').textContent=JSON.stringify({mode:state.organization.mode,worker:state.health.worker_status,projects:state.organization.modules.length,money:state.organization.money.received_cents},null,2)};
 $('asktask').onclick=()=>action('/api/task',{module:$('module').value,content:$('aitext').value});
+
+function renderExecutions(){
+ const words={DONE:'CONCLUÍDO',FAILED:'FALHOU',QUEUED:'NA FILA',RUNNING:'EXECUTANDO',WAITING_FOR_WORKER:'AGUARDANDO WORKER',WAITING_FOR_POLICY:'AGUARDANDO POLÍTICA',WAITING_FOR_CAPABILITY:'AGUARDANDO CAPABILITY'};
+ $('executionjobs').replaceChildren(...(state.execution_jobs||[]).map(j=>{const a=document.createElement('article');a.append(text('h3',j.intent+' · '+(words[j.scheduling_state||j.status]||j.status)),text('p',j.domain+' · '+j.risk+' · '+j.capability),text('p','Worker: '+(j.worker_id||'aguardando')+' · Job '+j.id),text('p','Início: '+(j.started_at||'—')+' · Fim: '+(j.finished_at||'—')));const details=document.createElement('details');details.append(text('summary','Proof of Work'),text('pre',JSON.stringify({request:j.request,result:j.result,verification:j.verification,evidence:j.evidence,error:j.error},null,2)));a.append(details);return a}));
+ $('workerlist').replaceChildren(...(state.workers||[]).map(w=>text('p',w.type+' · '+w.worker_id+' · '+w.status+' · '+w.capabilities.join(', ')+' · Último contato: '+(w.last_seen||'PENDING'))));
+}
+$('execute').onclick=()=>action('/api/execute',{content:$('aitext').value,module:$('module').value});
+$('healthjob').onclick=()=>action('/api/execute/structured',{intent:'HEALTH_CHECK',module:'core',payload:{}});
+$('datajob').onclick=()=>action('/api/execute/structured',{intent:'DATA_CHECK_DEMO',module:'core',payload:{}});
+setInterval(()=>{if(state&&!busy&&navigator.onLine&&(state.execution_jobs||[]).some(j=>['QUEUED','RUNNING'].includes(j.status)))refresh()},3000);

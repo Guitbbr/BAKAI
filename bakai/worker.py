@@ -30,11 +30,33 @@ def execute(job,queue):
         logger('worker').error('job %s failed %s',job['id'],type(e).__name__)
 def main():
     queue=SQLiteQueue();queue.recover();history=jobs();last=history[0]['id'] if history else None
+    from .career import CareerEngine
+    from .fabric import Fabric
+    fabric=Fabric(CareerEngine())
+    fabrics=[fabric]
+    if (DATA/'career/mobile-demo.sqlite').exists():
+        fabrics.append(Fabric(CareerEngine(DATA/'career/mobile-demo.sqlite',DATA/'career/mobile-demo'),demo=True))
+    for f in fabrics:f.recover()
     needs_recovery=False
     while True:
         try:
             if needs_recovery:queue.recover();needs_recovery=False
             publish('ONLINE',last)
+            for f in fabrics:
+                f.publish_home()
+                safe_job=f.claim()
+                if safe_job:
+                    import threading
+                    stop=threading.Event()
+                    def pulse():
+                        while not stop.wait(10):
+                            try:publish('BUSY',last,safe_job['id']);f.publish_home('BUSY',safe_job['id'])
+                            except Exception:pass
+                    publish('BUSY',last,safe_job['id']);f.publish_home('BUSY',safe_job['id'])
+                    thread=threading.Thread(target=pulse,daemon=True);thread.start()
+                    try:f.execute(safe_job)
+                    finally:stop.set();thread.join(timeout=2)
+                    last=safe_job['id']
             job=queue.claim()
             if job:
                 publish('BUSY',last,job['id']);execute(job,queue);last=job['id']

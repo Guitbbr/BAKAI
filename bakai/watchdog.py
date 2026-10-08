@@ -11,7 +11,7 @@ def main():
     lock=open(DATA/'supervisor.lock','a+b');lock.write(b'0');lock.flush();lock.seek(0)
     try:msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
     except OSError:return
-    children={};attempts={'worker':[],'server':[]};last_backup=0;last_cloud_check=0;last_report=0;log=logger('watchdog')
+    children={};attempts={'worker':[],'server':[],'mobile':[]};last_backup=0;last_cloud_check=0;last_report=0;log=logger('watchdog');boot_observed=False;started=time.time()
     from .cloud_config import bridge_environment
     cloud_env=None;cloud_warning=[]
     try:cloud_env=bridge_environment(ROOT/'config/cloud.local.json')
@@ -68,6 +68,12 @@ def main():
             from .cloud_backup import public_status
             if public_status()['status']!='OK':degraded.append('cloud backup '+public_status()['status'].lower())
             heartbeat('watchdog',{'status':'DEGRADED' if degraded else 'ONLINE','warnings':degraded,'pid':os.getpid(),'children':{n:p.pid for n,p in children.items()}})
+            heartbeat('scheduler',{'status':'ONLINE','owner':'watchdog','backup_check_seconds':3600,'local_backup_max_age_seconds':86400,'cloud_backup_requires_user_credential':True})
+            if not boot_observed and time.time()-started>15:
+                try:
+                    from .boot_observation import record
+                    record();boot_observed=True
+                except Exception as e:log.warning('Boot observation %s',type(e).__name__)
             if time.time()-last_report>86400:
                 from .host import status
                 snapshot=status();(DATA/'host-latest.json').write_text(json.dumps(snapshot),encoding='utf-8')

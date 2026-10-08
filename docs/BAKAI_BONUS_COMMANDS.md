@@ -20,3 +20,5 @@ Os comandos abaixo são instruções documentadas para o HUB/Work. Não existe e
 Regra de sete dias: conferir evidências com datas. Se não houver feedback, dinheiro, valor medido, artefato funcionando ou resultado útil, executar /REDTEAM. Não presumir sete dias transcorridos e não criar scheduler automaticamente.
 Falhas: classificar TOOL / DATA / PERMISSION / MODEL / KNOWLEDGE / CODE / USER DECISION / EXTERNAL SERVICE antes de instalar ou construir.
 Próxima ação proposta: registrar e resolver uma única tarefa real na inbox.
+
+/WORKERS — HOME/CLOUD/HEAVY, status, capabilities, last_seen e current_job; distinguir worker conectado de arquitetura NOT ENROLLED. Mobile agora mostra este registro.

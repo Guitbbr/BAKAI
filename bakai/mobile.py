@@ -41,6 +41,8 @@ class MobileStore:
                 CREATE TABLE IF NOT EXISTS mobile_proofs(id TEXT PRIMARY KEY,payload TEXT);''')
         from .organization import Organization
         self.organization=Organization(engine)
+        from .fabric import Fabric
+        self.fabric=Fabric(engine,demo=engine.database.name=='mobile-demo.sqlite')
     def event(self, kind, payload):
         with self.engine.db() as d:
             d.execute('INSERT INTO mobile_events VALUES(?,?,?,?)',(uuid.uuid4().hex,kind,stamp(),packed(payload)))
@@ -80,7 +82,7 @@ class MobileStore:
             'projects':self.rows('mobile_projects'),'proofs':self.rows('mobile_proofs'),
             'local_ai':ai_status(),
             'priorities':['BAKAI CORE: preservar saúde e backup','CAREER ENGINE: revisar perfil e uma vaga','MOBILE CONTROL: validar no celular'],
-            'organization':self.organization.snapshot(),'aster_question':'NONE'}
+            'organization':self.organization.snapshot(),'execution_jobs':self.fabric.jobs(),'workers':self.fabric.workers(),'aster_question':'NONE'}
     def decide(self, ident, action, expected, language='PT_BR'):
         if action not in ('APPROVE','REJECT','LATER'): raise ValueError('Unsupported action')
         if language not in ('PT_BR','EN_NL'): raise ValueError('Unsupported language')
@@ -165,6 +167,10 @@ def make_server(stores, port=8792, dns='', login=''):
                 elif self.path=='/api/task':
                     store.organization.require(value['module'],'create_task')
                     result=store.organization.capture(value['content'],value['module'],'TODO')
+                elif self.path=='/api/execute':result=store.fabric.ask(value['content'],value.get('module','gui-os'))
+                elif self.path=='/api/execute/structured':
+                    if set(value)!={'intent','module','payload'}:raise ValueError('Fixed payload required')
+                    result=store.fabric.enqueue(value['intent'],value['module'],value['payload'])
                 elif self.path=='/api/assist':
                     if store.paused():raise ValueError('Paused')
                     store.organization.require('gui-os',value.get('task','summary'))
