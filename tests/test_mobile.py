@@ -21,6 +21,13 @@ class MobileTests(unittest.TestCase):
         self.s,self.ident=fixture(self.root)
     def tearDown(self):self.temp.cleanup()
     def state(self):return self.s.snapshot()['jobs'][0]['snapshot']
+    def test_organization_mode_blocks_career_preparation(self):
+        self.s.organization.set_mode('SAFE_MODE')
+        with self.assertRaises(ValueError):self.s.decide(self.ident,'APPROVE',self.state())
+        self.assertEqual(self.s.organization.mode(),'SAFE_MODE')
+        self.s.organization.set_mode('RUN')
+        self.s.decide(self.ident,'APPROVE',self.state())
+
     def test_vertical_preparation_not_submission(self):
         r=self.s.decide(self.ident,'APPROVE',self.state())
         self.assertIn('PREPARATION_AUTHORIZED',r['result'])

@@ -16,3 +16,5 @@ Recuperação: [cloud](docs/CLOUD_RECOVERY.md), [novo worker](docs/NEW_WORKER_RE
 Career Engine V1 local: [manual e limites](docs/CAREER_ENGINE.md). CVs e fila são privados; abertos pelos atalhos da Área de Trabalho. Nenhuma candidatura automática.
 
 Supreme 1.1: [Mobile privado, IA local e handshake](docs/BAKAI_SUPREME_1_1.md). Não expor painel local antigo; acesso mobile somente pela tailnet autorizada.
+
+Supreme 2.0: [relatório incremental](docs/BAKAI_SUPREME_2_REPORT.md) · [protocolo HUB](docs/hub/HUB_STATE.md) · [comandos](docs/BAKAI_BONUS_COMMANDS.md).

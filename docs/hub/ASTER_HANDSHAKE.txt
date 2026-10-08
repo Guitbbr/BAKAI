@@ -1,0 +1,5 @@
+STATE: Supreme 2.0 incremental; Core preservado.
+DECISION: LIFE/STUDIO + um Orchestrator; sem novos servidores/modelos.
+EVIDENCE: registry 10; inbox; testes e backup no relatório.
+BLOCKER: Poco e WorkingSP PENDING USER/REAL DATA.
+QUESTION_FOR_HUB: qual única tarefa real entra primeiro?

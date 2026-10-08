@@ -39,6 +39,8 @@ class MobileStore:
                 CREATE TABLE IF NOT EXISTS mobile_events(id TEXT PRIMARY KEY,kind TEXT,created_at TEXT,payload TEXT);
                 CREATE TABLE IF NOT EXISTS mobile_projects(id TEXT PRIMARY KEY,payload TEXT);
                 CREATE TABLE IF NOT EXISTS mobile_proofs(id TEXT PRIMARY KEY,payload TEXT);''')
+        from .organization import Organization
+        self.organization=Organization(engine)
     def event(self, kind, payload):
         with self.engine.db() as d:
             d.execute('INSERT INTO mobile_events VALUES(?,?,?,?)',(uuid.uuid4().hex,kind,stamp(),packed(payload)))
@@ -78,7 +80,7 @@ class MobileStore:
             'projects':self.rows('mobile_projects'),'proofs':self.rows('mobile_proofs'),
             'local_ai':ai_status(),
             'priorities':['BAKAI CORE: preservar saúde e backup','CAREER ENGINE: revisar perfil e uma vaga','MOBILE CONTROL: validar no celular'],
-            'aster_question':'NONE'}
+            'organization':self.organization.snapshot(),'aster_question':'NONE'}
     def decide(self, ident, action, expected, language='PT_BR'):
         if action not in ('APPROVE','REJECT','LATER'): raise ValueError('Unsupported action')
         if language not in ('PT_BR','EN_NL'): raise ValueError('Unsupported language')
@@ -90,6 +92,7 @@ class MobileStore:
             with self.engine.db() as d: old=d.execute('SELECT payload FROM mobile_decisions WHERE id=?',(key,)).fetchone()
             if old: return json.loads(old[0])
             if action=='APPROVE':
+                self.organization.require('career','prepare_application')
                 if self.paused(): raise ValueError('Automations paused')
                 self.engine.require_open(j)
                 if j.get('queue') not in ('APPLY_FIRST','APPLY_LATER','RESERVE'):
@@ -131,7 +134,7 @@ def make_server(stores, port=8792, dns='', login=''):
                     state=self.engine().snapshot()
                     if self.engine() is stores['real']:
                         from .host import status
-                        h=status();state['health']={k:h.get(k) for k in ('worker_status','watchdog','backup_error')}
+                        h=status();state['health']={k:h.get(k) for k in ('worker_status','watchdog','backup_error','backup')}
                         state['tasks_running']=sum(j.get('status')=='RUNNING' for j in core.jobs())
                     else: state['health']={'worker_status':'DEMO — fictional isolated data'};state['tasks_running']=0
                     state['csrf']=csrf;return self.reply(state)
@@ -156,11 +159,17 @@ def make_server(stores, port=8792, dns='', login=''):
                 value=json.loads(self.rfile.read(n));store=self.engine()
                 if self.path=='/api/decision':result=store.decide(value['id'],value['action'],value['snapshot'],value.get('language','PT_BR'))
                 elif self.path=='/api/pause':result={'paused':store.pause(value['paused'])}
-                elif self.path=='/api/inbox':result=store.capture(value['content'])
+                elif self.path=='/api/inbox':result=store.organization.capture(value['content'],value.get('module','gui-os'),value.get('kind','REVIEW'))
+                elif self.path=='/api/inbox/decision':result=store.organization.decide(value['id'],value['action'])
+                elif self.path=='/api/mode':result=store.organization.set_mode(value['mode'])
+                elif self.path=='/api/task':
+                    store.organization.require(value['module'],'create_task')
+                    result=store.organization.capture(value['content'],value['module'],'TODO')
                 elif self.path=='/api/assist':
                     if store.paused():raise ValueError('Paused')
-                    from .local_ai import assist
-                    result=assist(value['content'],value.get('task','summary'))
+                    store.organization.require('gui-os',value.get('task','summary'))
+                    from .ai_provider import provider
+                    result=provider().assist(value['content'],value.get('task','summary'))
                     store.event('LOCAL_AI_DRAFT',{'task':value.get('task','summary')})
                 else:return self.reply({'error':'Unsupported action'},404)
                 return self.reply(result)
