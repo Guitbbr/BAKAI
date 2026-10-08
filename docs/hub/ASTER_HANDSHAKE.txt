@@ -1,5 +1,5 @@
-STATE: Execution Loop PASS; boot antes-login PARTIAL.
-DECISION: Home executa intents seguros; LIFE privado, Studio cloud.
-EVIDENCE: job + Proof + testes + backup no relatório 2.1.
-BLOCKER: admin/boot; Poco físico; live research/Heavy pendentes.
-QUESTION_FOR_HUB: validar boot antes de ampliar tarefas?
+STATE: Theme Sync PASS; Poco/Mobile real use PASS por evidencia humana.
+DECISION: Citrus / Violet compartilhado; core preservado; DNS historico nao bloqueia.
+EVIDENCE: relatorio Theme Sync, screenshots, testes, Health Check DEMO DONE, cloud login e worker ONLINE.
+BLOCKER: nenhum nesta missao; video nao inspecionado.
+QUESTION_FOR_HUB: qual primeira tarefa util deve aproveitar o cockpit renovado?

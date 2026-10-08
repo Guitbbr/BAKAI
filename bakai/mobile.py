@@ -81,7 +81,7 @@ class MobileStore:
             'decisions':self.rows('mobile_decisions'),'inbox':inbox,'events':events,
             'projects':self.rows('mobile_projects'),'proofs':self.rows('mobile_proofs'),
             'local_ai':ai_status(),
-            'priorities':['BAKAI CORE: preservar saúde e backup','CAREER ENGINE: revisar perfil e uma vaga','MOBILE CONTROL: validar no celular'],
+            'priorities':['BAKAI CORE: preservar saúde e backup','CAREER ENGINE: revisar perfil e uma vaga','MOBILE CONTROL: executar um pedido útil'],
             'organization':self.organization.snapshot(),'execution_jobs':self.fabric.jobs(),'workers':self.fabric.workers(),'aster_question':'NONE'}
     def decide(self, ident, action, expected, language='PT_BR'):
         if action not in ('APPROVE','REJECT','LATER'): raise ValueError('Unsupported action')

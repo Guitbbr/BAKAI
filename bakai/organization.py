@@ -129,5 +129,5 @@ class Organization:
                 'approvals':[r for r in inbox if r['kind']=='APPROVAL' and r['status']=='OPEN'][:5],
                 'agents':[{'agent':'BAKAI ORCHESTRATOR','task':'route and gate fixed actions','status':'ON DEMAND',
                            'autonomy':'0–2; L3 human; L4 blocked','last_action':dict(last) if last else None}],
-                'events':events,'money':self.money(),'matrix':POLICY,'cloud':'PENDING live remote health verification',
+                'events':events,'money':self.money(),'matrix':POLICY,'cloud':'Control plane externo · consulte Studio',
                 'focus':['BAKAI Core','Career Engine','Mobile Control (core component)']}

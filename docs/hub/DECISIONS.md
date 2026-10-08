@@ -9,3 +9,4 @@
 
 Supreme 2.1: executar intents fixos no Worker existente; não confundir DONE técnico com verdade de IA. Startup exige prova desassistida; preservar AtLogon se S4U falhar. Desktop aponta para senha local, sem senha em OneDrive/Git. Segundo e-mail e MFA não são automaticamente herdados do Proton.
 2026-10-08: reboot e recuperacao automatica PASS; antes-login PARTIAL por correlacao temporal. Nenhum reboot adicional iniciado. Validador PowerShell 7 testado pelo Agendador com retorno 0. rclone local preexistente preservado.
+2026-10-08 THEME SYNC: prompt consolidado prevalece no estado operacional. Poco/mobile PASS por relato humano; video HUMAN EVIDENCE AVAILABLE. Problemas anteriores Tailscale/DNS historicos; NextDNS nao comprovado. Tema compartilhado roxo/lima/citrico publicado com core preservado.

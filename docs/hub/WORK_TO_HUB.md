@@ -1,8 +1,7 @@
-STATE: Reboot real e retorno automatico PASS; antes-login PARTIAL.
-WHAT_CHANGED: permissao batch apenas para conta de execucao; AtStartup instalado; validador PowerShell 7 testado no Agendador.
-EVIDENCE: 14 checks PASS; docs/BAKAI_SUPREME_2_1_REPORT.md; data/reboot-result.json; data/boot/service-observation.json.
-DECISIONS: sem auto-login; sem SYSTEM para worker; sem senha exportada; rclone preexistente preservado.
-FAILURES: primeiro validador terminou por timeout; migrado para PowerShell 7 e executado com codigo 0.
-BLOCKERS: login ocorreu antes do inicio observado da tarefa; teste temporal antes-login nao comprovado.
-PENDING_USER: Poco fisico; MFA BAKAI; coleta de dados WorkingSP.
-NEXT_OPTIONS: uma tarefa util no Poco; segurança de login; em futuro reboot combinado medir antes-login.
+STATE: State Sync + Visual Refresh PASS.
+WHAT_CHANGED: tema compartilhado, hierarquia das telas, estados, manifest/icone/offline, registro do uso real no Poco.
+EVIDENCE: docs/BAKAI_THEME_SYNC_REPORT.md; screenshots 15-20; 22 testes Mobile/Organization; 12 cloud; Health Check DEMO DONE; login cloud e worker ONLINE.
+DECISIONS: Poco/mobile PASS por relato humano; video HUMAN EVIDENCE AVAILABLE; DNS antigo historico sem alteracao.
+BLOCKERS: nenhum da missao visual; pendencias antigas ficam separadas.
+PENDING_USER: revisao Career, MFA BAKAI, cinco dados WorkingSP; nao bloqueiam tema.
+NEXT_OPTIONS: pedido Life no Poco; revisao Career; coleta piloto real.
