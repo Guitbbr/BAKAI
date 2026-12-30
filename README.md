@@ -1,3 +1,19 @@
+# BAKAI — código único (antigo + novo)
+
+Um repositório só para o ecossistema BAKAI inteiro:
+
+- **`bakai-app/`** — app Android novo (BAKAI Control, Idea Hub, PIN local,
+  mascote Asteroid), distribuído por GitHub Release + Obtainium.
+  Baixar/atualizar: adicione https://github.com/Guitbbr/BAKAI no Obtainium.
+- **`bakai/`, `apps/`, `cloud/`, `scripts/`, `tests/`, `docs/`** — o BAKAI
+  Automation Studio original (núcleo Python, dashboard, PWA mobile,
+  control plane Cloudflare), preservado e reaproveitado.
+- **`.github/workflows/build-apk.yml`** — compila o APK e publica a Release
+  a cada tag `v*`. O `ci.yml` original continua rodando os testes.
+- Mapa de como o antigo e o novo se conectam: [docs/INTEGRACAO_APP.md](docs/INTEGRACAO_APP.md)
+
+---
+
 # BAKAI Automation Studio
 
 Painel cloud e MiniPC worker para executar e acompanhar automações. Workspace: C:\BAKAI\bakai. Inicialização após login Windows. Core congelado; piloto real pendente, clientes pagantes 0, receita R$0.

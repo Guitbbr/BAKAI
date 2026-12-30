@@ -1,0 +1,12 @@
+# Nunca versionar segredos nem chave de assinatura
+*.jks
+*.keystore
+keystore.properties
+local.properties
+.env
+
+# Build
+.gradle/
+build/
+app/build/
+dist/

@@ -32,3 +32,13 @@ config/build.json
 *.partial
 *.zip
 .venv/
+
+# Android (bakai-app) — nunca versionar chave de assinatura
+*.jks
+*.keystore
+keystore.properties
+local.properties
+.gradle/
+bakai-app/build/
+bakai-app/app/build/
+dist/

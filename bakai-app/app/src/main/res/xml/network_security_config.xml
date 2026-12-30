@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- HTTP sem criptografia SO para o MiniPC dentro da rede privada Tailscale.
+     Todo o resto exige HTTPS. Ao migrar para Cloudflare, o endereco vira
+     HTTPS e esta excecao pode ser removida. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">100.114.143.97</domain>
+    </domain-config>
+</network-security-config>
